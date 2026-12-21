@@ -1,0 +1,16 @@
+﻿name = "EisensteinCatalan"
+version = "1.0.0"
+defaultTargets = ["eisensteincatalan"]
+
+[[lean_lib]]
+name = "EisensteinCatalan"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_exe]]
+name = "eisensteincatalan"
+root = "Main"

@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "EisensteinCatalan"
+  description: >-
+    Dependency-free Lean 4 (v4.34.1) formalization (9,270+ lines, zero sorry,
+    zero custom axioms) classifying all solutions to the generalized signed
+    Catalan equation epsilon * alpha^m + delta * beta^n = 1 over the Eisenstein
+    integers Z[zeta_3] for all m, n >= 3 and major degree-2 infinite families.
+    All infinite-family algebraic reductions (Gauss cyclotomic cubic descent,
+    fraction-free elliptic 2- and 3-isogeny descents, chord-bisector conjugation,
+    and equilateral circumcenter equidistance) are proved unconditionally, while
+    the upstream December 2026 Cover-X spectral height inequality is cleanly
+    isolated as an explicit hypothesis parameter CoverXBoundSpec.
+  authors:
+    - "Xie Wenhan"
+
+license: "MIT"
+
+responsible_maintainers:
+  - "Xie Wenhan"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "11D61"
+    - "11D41"
+    - "11R11"
+    - "68V20"
+
+sources:
+  - title: "The Generalized Signed Catalan Equation over the Eisenstein Integers: Classification via Arithmetic Tensor Geometry and Lean 4 Formalization"
+    authors:
+      - "Xie Wenhan"
+    type: "paper"
+    location: "Theorems 1.1-1.2, Corollary 1.3, Lemma 2.1, Propositions 2.2-4.1"
+    relationship: "formalizes"
+  - title: "Beal's conjecture and primes of order three"
+    authors:
+      - "OpenAI"
+    type: "article"
+    location: "Section 3-7 Cover-X spectral height bound (isolated as CoverXBoundSpec)"
+    relationship: "background"
+
+status:
+  scope: >-
+    Complete pure-kernel proofs of Lemma 1, Propositions 2-5, Theorem 2(1),
+    Theorem 2(3), and Proposition 1 rational logarithmic/cubic interval audits
+    (unconditional), together with complete reductions of Theorem 1, Theorem 2(2),
+    and Corollary 1 parameterized explicitly by CoverXBoundSpec (and discharged
+    over the five ATG finite boxes via VerifiedCertificates.lean).
+  main_results:
+    - declaration: "EisensteinCatalan.QRat.prop1_rational_audit_verified"
+      file: "EisensteinCatalan/UnitsAndATGBound.lean"
+      sorry_count: 0
+      axioms: []
+    - declaration: "EisensteinCatalan.prop2_no_signed_catalan_3_3"
+      file: "EisensteinCatalan/CubicDescent.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.prop3_1_signed_4_3"
+      file: "EisensteinCatalan/EllipticIsogeny.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.prop3_2_no_alpha2_plus_beta4_eq_one"
+      file: "EisensteinCatalan/EllipticIsogeny.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.prop4_same_odd_prime_diff_one"
+      file: "EisensteinCatalan/PrimeExponents.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.prop5_no_mixed_3_p"
+      file: "EisensteinCatalan/PrimeExponents.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.theorem1_signed_eisenstein_catalan"
+      file: "EisensteinCatalan/MainTheorems.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+    - declaration: "EisensteinCatalan.corollary1_classical_eisenstein_catalan"
+      file: "EisensteinCatalan/MainTheorems.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
