@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/PrimeExponents.lean
   - Proposition 4: Equal-odd-prime differences `γ₂^p - γ₁^p ∈ {1, 2}` (p ≥ 5 odd prime)
@@ -9,7 +11,9 @@
   100% unconditional (zero custom axioms, zero sorry).
 -/
 
-import EisensteinCatalan.CubicDescent
+public import EisensteinCatalan.CubicDescent
+
+@[expose] public section
 
 namespace EisensteinCatalan
 

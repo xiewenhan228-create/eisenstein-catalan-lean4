@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/MainTheorems.lean
   Complete formal statements and proofs of the main results of our paper over `Z[ζ₃]`:
@@ -15,7 +17,9 @@
     equation `α^m - β^n = 1` (`m, n ≥ 2`, with `3 ≤ n ∨ 2 ∣ m ∨ 3 ∣ m`).
 -/
 
-import EisensteinCatalan.FiniteExhaustion
+public import EisensteinCatalan.FiniteExhaustion
+
+@[expose] public section
 
 namespace EisensteinCatalan
 
@@ -239,8 +243,8 @@ theorem pin_nonunit_eq_neg_eight_ge3 {n : Nat} {δ : Int} {β : EInt}
     1. A cyclotomic unit solution `(-ω) + (-ω²) = 1`, or
     2. The ramified-prime `(4, 3)` solution `(±ρ)⁴ + δ(-2δ ω^j)³ = 9 - 8 = 1` (`ε = +1`), or
     3. The symmetric `(3, 4)` solution `ε(-2ε ω^j)³ + (±ρ)⁴ = -8 + 9 = 1` (`δ = +1`). -/
-theorem theorem1_signed_eisenstein_catalan
-    (hATG : CoverXBoundSpec) (hCert : FiniteATGSearchCert)
+theorem theorem1_from_spec
+    (hATG : CoverXBoundSpec) (hSpec : FiniteATGSearchSpec)
     {m n : Nat} {ε δ : Int} {α β : EInt}
     (hm : 3 ≤ m) (hn : 3 ≤ n) (hε : IsSign ε) (hδ : IsSign δ)
     (hα : α ≠ 0) (hβ : β ≠ 0) :
@@ -250,7 +254,6 @@ theorem theorem1_signed_eisenstein_catalan
         (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) ∨
        (m = 3 ∧ n = 4 ∧ δ = 1 ∧ (β = rho ∨ β = -rho) ∧
         (α = ofInt (-2 * ε) ∨ α = ofInt (-2 * ε) * omega ∨ α = ofInt (-2 * ε) * omega2))) := by
-  have ⟨_, hBoxPos, hBoxNeg, hBox4p, hBoxQP⟩ := unpack_finiteATGSearchCert hCert
   constructor
   · intro heq
     have ⟨hu_iff, hu_cases⟩ := lemma1_unit_isolation (by omega) (by omega) hε hδ hα hβ heq
@@ -301,9 +304,9 @@ theorem theorem1_signed_eisenstein_catalan
         · obtain ⟨hn3, hβ_pin⟩ := pin_nonunit_eq_neg_eight_ge3 hn hδ hβ huβ hβn_m8
           exact .inr (.inl ⟨hm4, hn3, hε1, hα_pin, hβ_pin⟩)
       · -- (4, 4): Proposition 6 Part II
-        exfalso; exact prop6_no_nonunit_4_4 hATG hBoxPos hBoxNeg hε hδ hA_nz hB_nz huA heq_min
+        exfalso; exact prop6_no_nonunit_4_4_spec hATG hSpec hε hδ hA_nz hB_nz huA heq_min
       · -- (4, p): Proposition 6 Part III
-        exfalso; exact prop6_no_nonunit_4_p hATG hBox4p hp h5p hε hδ hA_nz hB_nz huA heq_min
+        exfalso; exact prop6_no_nonunit_4_p_spec hATG hSpec.box_4_p hp h5p hε hδ hA_nz hB_nz huA heq_min
       · -- (q, 3): Proposition 5 (swapped)
         exfalso
         have heq_swap : ofInt δ * ((β ^ kn) ^ (3 : Nat)) + ofInt ε * ((α ^ km) ^ m0) = 1 := by
@@ -313,13 +316,26 @@ theorem theorem1_signed_eisenstein_catalan
         exfalso
         have heq_swap : ofInt δ * ((β ^ kn) ^ (4 : Nat)) + ofInt ε * ((α ^ km) ^ m0) = 1 := by
           rw [add_comm]; exact heq_min
-        exact prop6_no_nonunit_4_p hATG hBox4p hq h5q hδ hε hB_nz hA_nz huB heq_swap
+        exact prop6_no_nonunit_4_p_spec hATG hSpec.box_4_p hq h5q hδ hε hB_nz hA_nz huB heq_swap
       · -- (q, p): Proposition 6 Part III + Proposition 4(1)
-        exfalso; exact prop6_no_nonunit_q_p hATG hBoxQP hp hq h5p h5q hε hδ hA_nz hB_nz huA heq_min
+        exfalso; exact prop6_no_nonunit_q_p_spec hATG hSpec hp hq h5p h5q hε hδ hA_nz hB_nz huA heq_min
   · rintro (hunit | ⟨rfl, rfl, rfl, hα_c, hβ_c⟩ | ⟨rfl, rfl, rfl, hβ_c, hα_c⟩)
     · exact isUnitCatalanSol_gives_eq hunit
     · rcases hδ with rfl | rfl <;> rcases hα_c with rfl | rfl <;> rcases hβ_c with rfl | rfl | rfl <;> decide
     · rcases hε with rfl | rfl <;> rcases hβ_c with rfl | rfl <;> rcases hα_c with rfl | rfl | rfl <;> decide
+
+theorem theorem1_signed_eisenstein_catalan
+    (hATG : CoverXBoundSpec) (hCert : FiniteATGSearchCert)
+    {m n : Nat} {ε δ : Int} {α β : EInt}
+    (hm : 3 ≤ m) (hn : 3 ≤ n) (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) :
+    ofInt ε * (α ^ m) + ofInt δ * (β ^ n) = 1 ↔
+      (IsUnitCatalanSol m n ε δ α β ∨
+       (m = 4 ∧ n = 3 ∧ ε = 1 ∧ (α = rho ∨ α = -rho) ∧
+        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) ∨
+       (m = 3 ∧ n = 4 ∧ δ = 1 ∧ (β = rho ∨ β = -rho) ∧
+        (α = ofInt (-2 * ε) ∨ α = ofInt (-2 * ε) * omega ∨ α = ofInt (-2 * ε) * omega2))) :=
+  theorem1_from_spec hATG (finiteATGSearchSpec_of_cert hCert) hm hn hε hδ hα hβ
 
 /-! ## Section 5: Theorem 2 & Corollary 1 — Degree-2 Extensions and Classical Catalan Equation -/
 
@@ -333,14 +349,13 @@ theorem theorem2_part1_signed_2_3 {ε δ : Int} {α β : EInt}
 
 /-- **Theorem 2(2)**: Complete classification of `α² + δ β^n = 1` (`n ≥ 3`, `δ ∈ {±1}`) in `Z[ζ₃] \ {0}`:
     zero unit solutions, and the unique nonzero solutions occur at `n = 3` (`(±3)² - 8 = 1`). -/
-theorem theorem2_part2_sq_plus_signed_pow
-    (hATG : CoverXBoundSpec) (hCert : FiniteATGSearchCert)
+theorem theorem2_part2_from_spec
+    (hATG : CoverXBoundSpec) (hSpec : FiniteATGSearchSpec)
     {n : Nat} {δ : Int} {α β : EInt}
     (hn : 3 ≤ n) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
     α ^ (2 : Nat) + ofInt δ * (β ^ n) = 1 ↔
       (n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) := by
-  have ⟨hBox25, _, _, _, _⟩ := unpack_finiteATGSearchCert hCert
   constructor
   · intro heq
     have heq1 : ofInt 1 * (α ^ (2 : Nat)) + ofInt δ * (β ^ n) = 1 := by
@@ -391,19 +406,21 @@ theorem theorem2_part2_sq_plus_signed_pow
           · have := congrArg EInt.im heq_min; simp at this ⊢; omega
         exact diff_of_squares_ne_one hα hB2_nz hdiff
     · -- n0 = p (p ≥ 5 prime): Proposition 6 Part I
-      exfalso; exact prop6_no_nonunit_sq_plus_odd_prime hATG hBox25 hp h5p hδ hα hB_nz huα heq_min
+      exfalso; exact prop6_no_nonunit_sq_plus_odd_prime_spec hATG hSpec.box_2_5_k1 hp h5p hδ hα hB_nz huα heq_min
   · rintro ⟨rfl, hα_c, hβ_c⟩
     rcases hδ with rfl | rfl <;> rcases hα_c with rfl | rfl <;> rcases hβ_c with rfl | rfl | rfl <;> decide
 
-/-- **Corollary 1 (Classical Catalan Equation `α^m - β^n = 1` in `Z[ζ₃] \ {0}`)**:
-    For all `m, n ≥ 2` satisfying `3 ≤ n ∨ 2 ∣ m ∨ 3 ∣ m` (excluding only the `Z[ζ₁₂]`
-    infinite-unit-group sub-family `β² + 1 = α^m` with `gcd(m, 6) = 1`),
-    `α^m - β^n = 1` holds iff:
-    1. Unit solutions: `IsUnitCatalanSol m n 1 (-1) α β` (`m` odd with `3 ∤ m`, `3 ∤ n`), or
-    2. Classical degree-(2, 3) solutions: `m = 2 ∧ n = 3 ∧ α ∈ {3, -3} ∧ β ∈ {2, 2ω, 2ω²}`, or
-    3. Ramified degree-(4, 3) solutions: `m = 4 ∧ n = 3 ∧ α ∈ {ρ, -ρ} ∧ β ∈ {2, 2ω, 2ω²}`. -/
-theorem corollary1_classical_eisenstein_catalan
+theorem theorem2_part2_sq_plus_signed_pow
     (hATG : CoverXBoundSpec) (hCert : FiniteATGSearchCert)
+    {n : Nat} {δ : Int} {α β : EInt}
+    (hn : 3 ≤ n) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ (2 : Nat) + ofInt δ * (β ^ n) = 1 ↔
+      (n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
+       (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) :=
+  theorem2_part2_from_spec hATG (finiteATGSearchSpec_of_cert hCert) hn hδ hα hβ
+
+theorem corollary1_from_spec
+    (hATG : CoverXBoundSpec) (hSpec : FiniteATGSearchSpec)
     {m n : Nat} {α β : EInt}
     (hm : 2 ≤ m) (hn : 2 ≤ n)
     (hscope : 3 ≤ n ∨ (2 ∣ m) ∨ (3 ∣ m))
@@ -422,7 +439,7 @@ theorem corollary1_classical_eisenstein_catalan
       · have := congrArg EInt.im hsub; simp at this ⊢; omega
     by_cases hn3 : 3 ≤ n
     · by_cases hm3 : 3 ≤ m
-      · have h1 := (theorem1_signed_eisenstein_catalan hATG hCert hm3 hn3 (.inl rfl) (.inr rfl) hα hβ).mp heq_signed
+      · have h1 := (theorem1_from_spec hATG hSpec hm3 hn3 (.inl rfl) (.inr rfl) hα hβ).mp heq_signed
         rcases h1 with hunit | ⟨rfl, rfl, _, hα_c, hβ_c⟩ | ⟨_, _, hδ1, _⟩
         · exact .inl hunit
         · refine .inr (.inr ⟨rfl, rfl, hα_c, ?_⟩)
@@ -433,20 +450,16 @@ theorem corollary1_classical_eisenstein_catalan
         have heq_sq : α ^ (2 : Nat) + ofInt (-1) * (β ^ n) = 1 := by
           rw [show ofInt 1 = (1 : EInt) from rfl, one_mul] at heq_signed
           exact heq_signed
-        obtain ⟨rfl, hα_c, hβ_c⟩ := (theorem2_part2_sq_plus_signed_pow hATG hCert hn3 (.inr rfl) hα hβ).mp heq_sq
+        obtain ⟨rfl, hα_c, hβ_c⟩ := (theorem2_part2_from_spec hATG hSpec hn3 (.inr rfl) hα hβ).mp heq_sq
         refine .inr (.inl ⟨rfl, rfl, hα_c, ?_⟩)
         simpa using hβ_c
-    · -- n = 2:
-      have hn2 : n = 2 := by omega
+    · have hn2 : n = 2 := by omega
       subst hn2
       rcases hscope with hbad | ⟨k, rfl⟩ | ⟨k, rfl⟩
       · omega
-      · -- m = 2 * k: killed by Theorem 2(3)!
-        exfalso
+      · exfalso
         exact theorem2_part3_even_minus_sq (by omega : 1 ≤ k) hα hβ hsub
-      · -- m = 3 * k: (α^k)^3 - β^2 = 1 ⇒ (-1)*β^2 + 1*(α^k)^3 = 1, killed by Prop 3(1b)!
-        exfalso
-        have hk1 : 1 ≤ k := by omega
+      · exfalso
         have hαk_nz : α ^ k ≠ 0 := by
           intro h0; have : (norm α) ^ k = 0 := by rw [← norm_pow, h0]; rfl
           have := int_pow_pos (norm_pos hα) k; omega
@@ -466,5 +479,26 @@ theorem corollary1_classical_eisenstein_catalan
       · have := congrArg EInt.im hs; simp at this ⊢; omega
     · rcases hα_c with rfl | rfl <;> rcases hβ_c with rfl | rfl | rfl <;> decide
     · rcases hα_c with rfl | rfl <;> rcases hβ_c with rfl | rfl | rfl <;> decide
+
+/-- **Corollary 1 (Classical Catalan Equation `α^m - β^n = 1` in `Z[ζ₃] \ {0}`)**:
+    For all `m, n ≥ 2` satisfying `3 ≤ n ∨ 2 ∣ m ∨ 3 ∣ m` (excluding only the `Z[ζ₁₂]`
+    infinite-unit-group sub-family `β² + 1 = α^m` with `gcd(m, 6) = 1`),
+    `α^m - β^n = 1` holds iff:
+    1. Unit solutions: `IsUnitCatalanSol m n 1 (-1) α β` (`m` odd with `3 ∤ m`, `3 ∤ n`), or
+    2. Classical degree-(2, 3) solutions: `m = 2 ∧ n = 3 ∧ α ∈ {3, -3} ∧ β ∈ {2, 2ω, 2ω²}`, or
+    3. Ramified degree-(4, 3) solutions: `m = 4 ∧ n = 3 ∧ α ∈ {ρ, -ρ} ∧ β ∈ {2, 2ω, 2ω²}`. -/
+theorem corollary1_classical_eisenstein_catalan
+    (hATG : CoverXBoundSpec) (hCert : FiniteATGSearchCert)
+    {m n : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hn : 2 ≤ n)
+    (hscope : 3 ≤ n ∨ (2 ∣ m) ∨ (3 ∣ m))
+    (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ n = 1 ↔
+      (IsUnitCatalanSol m n 1 (-1) α β ∨
+       (m = 2 ∧ n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2)) ∨
+       (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) :=
+  corollary1_from_spec hATG (finiteATGSearchSpec_of_cert hCert) hm hn hscope hα hβ
 
 end EisensteinCatalan

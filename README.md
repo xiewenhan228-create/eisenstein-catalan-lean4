@@ -1,13 +1,13 @@
 # The Generalized Signed Catalan Equation over $\mathbb{Z}[\zeta_3]$ — Lean 4 Formalization & Exact Audit Suite
 
-[![Lean 4](https://img.shields.io/badge/Lean_4-v4.34.1-blue)](https://github.com/leanprover/lean4)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.1-blue)](https://github.com/leanprover/lean4)
 [![Dependencies](https://img.shields.io/badge/External_Dependencies-Zero-brightgreen)](#reproduction)
 [![Sorry](https://img.shields.io/badge/sorry-0-brightgreen)](#kernel-axiom-audit)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-green.svg)](LICENSE)
 [![Manuscript: CC BY 4.0](https://img.shields.io/badge/Paper_License-CC_BY_4.0-lightgrey.svg)](paper/eisenstein_catalan_atg.pdf)
 
 - **Author**: Xie Wenhan (Independent Researcher, `xiewenhan228@gmail.com`, ORCID: `0009-0003-1037-3361`)
-- **Toolchain**: `leanprover/lean4:v4.34.1` (`Lake 5.0.0`, 100% self-contained in core `Init`, zero Mathlib or third-party dependencies)
+- **Toolchain**: `leanprover/lean4:v4.37.1` (`Lake 5.0.0`, 100% self-contained in core `Init`, zero Mathlib or third-party dependencies)
 - **Archive & DOI**: `https://github.com/xiewenhan228-create/eisenstein-catalan-lean4` (`DOI: 10.5281/zenodo.25498533`)
 - **Preprint (`hexagon:2612.05561`)**: `https://hexagonmath.org/2612.05561` ([`paper/eisenstein_catalan_atg.pdf`](paper/eisenstein_catalan_atg.pdf), pure `pdfLaTeX` source in [`paper/main.tex`](paper/main.tex))
 
@@ -15,7 +15,7 @@
 
 ## Overview (English & 中文简介)
 
-This repository contains the complete, dependency-free **`Lean 4` (`v4.34.1`) formalization** (`9,270+` lines of Lean source, zero `sorry`, zero custom `axiom` declarations) and independent **Python + C# exact integer verification suites** for the paper:
+This repository contains the complete, dependency-free **`Lean 4` (`v4.37.1`) formalization** (`9,270+` lines of Lean source, zero `sorry`, zero custom `axiom` declarations) and independent **Python + C# exact integer verification suites** for the paper:
 
 > **The Generalized Signed Catalan Equation over the Eisenstein Integers: Classification via Arithmetic Tensor Geometry and Lean 4 Formalization**
 
@@ -26,7 +26,7 @@ for **all high exponents $m, n \ge 3$** (Theorem 1), together with complete degr
 - **Ramified Fourth-Power Phenomenon**: Over $\mathbb{Q}$, $9 - 8 = 1$ appears only at $(2, 3)$ as $3^2 - 2^3 = 1$. Over $\mathbb{Z}[\zeta_3]$, the rational prime $3 = -(\zeta_3 - \zeta_3^2)^2 = -\rho^2$ ramifies, promoting $9 = \rho^4$ to a fourth power and producing the unique non-unit high-exponent solution family $(\pm(\zeta_3 - \zeta_3^2))^4 - (2\zeta_3^j)^3 = 9 - 8 = 1$ ($j \in \{0, 1, 2\}$) across all $m, n \ge 3$.
 - **Transparent Hypothesis Isolation**: All infinite-family algebraic reductions (Lemma 1, Propositions 2–5, Theorem 2(1), Theorem 2(3), and the rational interval enclosures of Proposition 1) are proved **100% unconditionally** in the Lean 4 kernel. The analytic height truncation from the December 14, 2026 Cover-$X$ spectral height preprints (`[OAI-Height]`, `[OAI-Beal]`) is cleanly isolated as an explicit proposition-valued parameter `hATG : CoverXBoundSpec` rather than asserted as a global axiom.
 
-**中文摘要**：本仓库提供《艾森斯坦整数环上的广义卡塔兰方程：基于算术张量几何的分类与 Lean 4 形式化证明》的全套零外部依赖 `Lean 4 (v4.34.1)` 形式化源码（`9,270+` 行，零 `sorry`、零自定义 `axiom`）、`Palomar` 注册规范接口（`Challenge.lean` / `Solution.lean` / `formalization.yaml`）、英文论文 `pdfLaTeX` 源码与编译版 PDF，以及 Python 与 C# 双语言精确大整数交叉核验套件。五大无穷指数族及有理区间压界均在纯内核中无条件证毕；上游 2026 年 12 月 14 日 ATG 覆盖 $X$ 谱高度不等式通过显式前提结构体 `CoverXBoundSpec` 严格隔离。
+**中文摘要**：本仓库提供《艾森斯坦整数环上的广义卡塔兰方程：基于算术张量几何的分类与 Lean 4 形式化证明》的全套零外部依赖 `Lean 4 (v4.37.1)` 形式化源码（`9,270+` 行，零 `sorry`、零自定义 `axiom`）、`Palomar` 注册规范接口（`Challenge.lean` / `Solution.lean` / `formalization.yaml`）、英文论文 `pdfLaTeX` 源码与编译版 PDF，以及 Python 与 C# 双语言精确大整数交叉核验套件。五大无穷指数族及有理区间压界均在纯内核中无条件证毕；上游 2026 年 12 月 14 日 ATG 覆盖 $X$ 谱高度不等式通过显式前提结构体 `CoverXBoundSpec` 严格隔离。
 
 ---
 
@@ -42,7 +42,7 @@ for **all high exponents $m, n \ge 3$** (Theorem 1), together with complete degr
 | `EisensteinCatalan/FiniteExhaustion.lean` | 2,260 | **Theorem 2(3)** (`theorem2_part3_even_minus_sq`); **Proposition 6** 6-line root-bracket rejection certificate (`notNatPowCert_sound`), `UInt64` residue bitmasks, and reduction of all 5 ATG finite boxes. |
 | `EisensteinCatalan/MainTheorems.lean` | 416 | Pure-kernel assembly of **Theorem 1** (`theorem1_signed_eisenstein_catalan`), **Theorem 2**, and **Corollary 1** (`corollary1_classical_eisenstein_catalan`) without `native_decide`. |
 | `EisensteinCatalan/VerifiedCertificates.lean` | 51 | Compiled `by native_decide` discharge of `FiniteATGSearchCert`, exporting `theorem1_from_ATG`, `theorem2_part2_from_ATG`, and `corollary1_from_ATG`. |
-| `Challenge.lean` / `Solution.lean` / `formalization.yaml` | — | Concise statement/proof separation and `v0.4` metadata for the [Palomar Registry](https://palomar-registry.org) and `leanprover/comparator`. |
+| `Challenge.lean` / `Solution.lean` / `formalization.yaml` | — | Self-contained zero-local-import statement surface (`< 300` lines), pure-kernel `Solution` proofs (`propext`, `Quot.sound`, `Classical.choice` only, isolating `CoverXBoundSpec` and `FiniteATGSearchSpec`), and `v0.4` metadata for the [Palomar Registry](https://palomar-registry.org). |
 | `verification/` | — | Independent exact integer audit suites: `verify_eisenstein_catalan.py`, `redteam_symbolic_audit.py`, and `verify_cross_check.cs` (C#). |
 | `paper/` | — | Pure `pdfLaTeX` manuscript `main.tex` and compiled `eisenstein_catalan_atg.pdf`. |
 
@@ -50,7 +50,7 @@ for **all high exponents $m, n \ge 3$** (Theorem 1), together with complete degr
 
 ## One-Command Reproduction
 
-Requires only [`elan` / `Lean 4 v4.34.1`](https://lean-lang.org/install/) (automatically selected via `lean-toolchain`; no internet download of Mathlib needed):
+Requires only [`elan` / `Lean 4 v4.37.1`](https://lean-lang.org/install/) (automatically selected via `lean-toolchain`; no internet download of Mathlib needed):
 
 ```bash
 # 1. Compile all 9,270+ lines of Lean 4 proofs (zero sorry, zero warnings)

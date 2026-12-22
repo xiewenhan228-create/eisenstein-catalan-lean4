@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/FiniteExhaustion.lean
   Proposition 6 & Theorem 2(3):
@@ -20,7 +22,9 @@
     `checkBox_4_p`, `checkBox_q_p_lt`, and Proposition 4(1) (`q = p`).
 -/
 
-import EisensteinCatalan.EllipticIsogeny
+public import EisensteinCatalan.EllipticIsogeny
+
+@[expose] public section
 
 namespace EisensteinCatalan
 
@@ -933,10 +937,80 @@ private theorem pow2_minus_one_ge_half : ∀ e : Nat, 2 ≤ e →
       omega
     omega
 
-/-- **Proposition 6 Part I (`α² + δ β^p = 1`, `p ≥ 5` Odd Prime)**:
-    Under `CoverXBoundSpec` and `checkBox_2_5_k1 = true`, there are NO non-unit solutions! -/
-theorem prop6_no_nonunit_sq_plus_odd_prime (hATG : CoverXBoundSpec)
-    (hBox25 : checkBox_2_5_k1 = true)
+/-- Explicit mathematical specification of the five finite bounded lattice boxes
+    to which Proposition 6 reduces all surviving high-exponent non-unit branches
+    under `CoverXBoundSpec`. Discharged computationally in `VerifiedCertificates.lean`
+    via `finiteATGSearchSpec_of_cert`. -/
+structure FiniteATGSearchSpec : Prop where
+  box_2_5_k1 :
+    ∀ (σ : Int) (τ γ2 : EInt),
+      IsSign σ → 1 ≤ norm τ → norm τ ≤ 91506 → γ2 ≠ 0 →
+      (ofInt σ + ofInt 8 * τ) ^ (5 : Nat) - ofInt σ ≠ ofInt 8 * (γ2 ^ (5 : Nat))
+  box_4_4_pos :
+    ∀ (u γ1 β : EInt) (e1 : Nat),
+      IsUnitE u → e1 < 13 → 1 ≤ norm γ1 → norm γ1 ≤ 83 → β ≠ 0 →
+      3 ≤ norm ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) →
+      norm ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ≤ 47841287 →
+      ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ^ (4 : Nat) + β ^ (4 : Nat) ≠ 1
+  box_4_4_neg :
+    ∀ (α β : EInt),
+      3 ≤ norm α → norm α ≤ 47841287 → β ≠ 0 →
+      (4 : Int) ∣ α.re → (4 : Int) ∣ (α.im - 1) → ¬((3 : Int) ∣ (α.re + α.im)) →
+      α ^ (4 : Nat) + β ^ (4 : Nat) + 1 ≠ 0
+  box_4_p :
+    ∀ (p : Nat) (ε δ : Int) (α β : EInt),
+      IsNatPrime p → 5 ≤ p → p ≤ 61 → IsSign ε → IsSign δ →
+      α ≠ 0 → 3 ≤ norm β → (norm β) ^ p < (2 : Int) ^ (102 : Nat) →
+      0 ≤ β.im → (β.im = 0 → 1 ≤ β.re) →
+      ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ p) ≠ 1
+  box_q_p_lt :
+    ∀ (p q : Nat) (ε δ : Int) (α β : EInt),
+      IsNatPrime p → IsNatPrime q → 5 ≤ p → p < q → q ≤ 61 →
+      IsSign ε → IsSign δ →
+      3 ≤ norm α → (norm α) ^ q < (2 : Int) ^ (102 : Nat) →
+      0 ≤ α.im → (α.im = 0 → 1 ≤ α.re) → β ≠ 0 →
+      ofInt ε * (α ^ q) + ofInt δ * (β ^ p) ≠ 1
+
+theorem box_2_5_k1_of_cert (hBox25 : checkBox_2_5_k1 = true) :
+    ∀ (σ : Int) (τ γ2 : EInt),
+      IsSign σ → 1 ≤ norm τ → norm τ ≤ 91506 → γ2 ≠ 0 →
+      (ofInt σ + ofInt 8 * τ) ^ (5 : Nat) - ofInt σ ≠ ofInt 8 * (γ2 ^ (5 : Nat)) := by
+  intro σ τ γ2 hσ hnt_ge1 hnt_le _hγ2_nz heq
+  let γ1 : EInt := ofInt σ + ofInt 8 * τ
+  have hbox := lattice_box_of_norm_le hnt_le (bMax := 349) (by decide)
+  have hσ_mem : σ ∈ ([1, -1] : List Int) := by
+    rcases hσ with rfl | rfl <;> simp
+  have h1 := list_all_mem hBox25 hσ_mem
+  have h_im := forAllInt_sound h1 hbox.2.2.1 hbox.2.2.2
+  have h_re := forAllInt_sound h_im hbox.1 hbox.2.1
+  dsimp only at h_re
+  have hnt_eq : τ.re * τ.re - τ.re * τ.im + τ.im * τ.im = norm τ := rfl
+  have hcond_false : (decide (norm τ < 1) || decide (norm τ > 91506)) = false := by
+    cases hlt1 : decide (norm τ < 1) with
+    | true => exfalso; have := of_decide_eq_true hlt1; omega
+    | false =>
+      cases hgt : decide (norm τ > 91506) with
+      | true => exfalso; have := of_decide_eq_true hgt; omega
+      | false => rfl
+  rw [hnt_eq, hcond_false] at h_re
+  simp only [Bool.false_eq_true, ↓reduceIte] at h_re
+  have hg1_eq : (⟨σ + 8 * τ.re, 8 * τ.im⟩ : EInt) = γ1 := by
+    dsimp [γ1]; apply ext <;> simp
+  rw [fastPowE_eq (by decide : 5 < 256), hg1_eq] at h_re
+  have h8_γ2 : ofInt 8 * (γ2 ^ (5 : Nat)) = γ1 ^ (5 : Nat) - ofInt σ := heq.symm
+  have hq_eq : (⟨((γ1 ^ (5 : Nat)).re - σ) / 8, (γ1 ^ (5 : Nat)).im / 8⟩ : EInt) = γ2 ^ (5 : Nat) := by
+    have hre := congrArg EInt.re h8_γ2; have him := congrArg EInt.im h8_γ2
+    simp at hre him
+    apply ext <;> simp [← hre, ← him] <;> omega
+  rw [hq_eq] at h_re
+  exact eint_ne_signed_pow_of_norm_reject (fastNotFifthPowNat_sound h_re)
+    1 γ2 (.inl rfl) (one_mul _).symm
+
+/-- **Proposition 6 Part I (`α² + δ β^p = 1`, `p ≥ 5` Odd Prime)** from `box_2_5_k1`: -/
+theorem prop6_no_nonunit_sq_plus_odd_prime_spec (hATG : CoverXBoundSpec)
+    (hBox25_spec : ∀ (σ : Int) (τ γ2 : EInt),
+      IsSign σ → 1 ≤ norm τ → norm τ ≤ 91506 → γ2 ≠ 0 →
+      (ofInt σ + ofInt 8 * τ) ^ (5 : Nat) - ofInt σ ≠ ofInt 8 * (γ2 ^ (5 : Nat)))
     {p : Nat} {δ : Int} {α β : EInt}
     (hp : IsNatPrime p) (h5 : 5 ≤ p) (hδ : IsSign δ)
     (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
@@ -1478,42 +1552,19 @@ theorem prop6_no_nonunit_sq_plus_odd_prime (hATG : CoverXBoundSpec)
       have hnt_le : norm τ ≤ 91506 := by
         have : ((2 : Int) ^ (3 : Nat)) * ((2 : Int) ^ (3 : Nat)) = 64 := by decide
         rw [this] at hNz_le; omega
-      have hbox := lattice_box_of_norm_le hnt_le (bMax := 349) (by decide)
       have hnt_ge1 : 1 ≤ norm τ := norm_pos hτ_nz
-      have hσ_mem : σ ∈ ([1, -1] : List Int) := by
-        rcases hσ with rfl | rfl <;> simp
-      have h1 := list_all_mem hBox25 hσ_mem
-      have h_im := forAllInt_sound h1 hbox.2.2.1 hbox.2.2.2
-      have h_re := forAllInt_sound h_im hbox.1 hbox.2.1
-      dsimp only at h_re
-      have hnt_eq : τ.re * τ.re - τ.re * τ.im + τ.im * τ.im = norm τ := rfl
-      have hcond_false : (decide (norm τ < 1) || decide (norm τ > 91506)) = false := by
-        cases hlt1 : decide (norm τ < 1) with
-        | true => exfalso; have := of_decide_eq_true hlt1; omega
-        | false =>
-          cases hgt : decide (norm τ > 91506) with
-          | true => exfalso; have := of_decide_eq_true hgt; omega
-          | false => rfl
-      rw [hnt_eq, hcond_false] at h_re
-      simp only [Bool.false_eq_true, ↓reduceIte] at h_re
-      have hg1_eq : (⟨σ + 8 * τ.re, 8 * τ.im⟩ : EInt) = γ1 := by
+      have hg1_8 : γ1 = ofInt σ + ofInt 8 * τ := by
         rw [hγ1_τ, he3_eq]
         have h23 : (ofInt 2) ^ (3 : Nat) = ofInt 8 := by decide
-        rw [h23]; apply ext <;> simp
-      rw [fastPowE_eq (by decide : 5 < 256), hg1_eq] at h_re
-      have h8_γ2 : ofInt 8 * (γ2 ^ (5 : Nat)) = γ1 ^ (5 : Nat) - ofInt σ := by
+        rw [h23]
+      have h8_eq : (ofInt σ + ofInt 8 * τ) ^ (5 : Nat) - ofInt σ = ofInt 8 * (γ2 ^ (5 : Nat)) := by
+        rw [← hg1_8]
         have h23 : (ofInt 2) ^ e = ofInt 8 := by rw [he3_eq]; decide
         rw [← h23]
         apply ext
         · have := congrArg EInt.re hγ_eq; simp at this ⊢; omega
         · have := congrArg EInt.im hγ_eq; simp at this ⊢; omega
-      have hq_eq : (⟨((γ1 ^ (5 : Nat)).re - σ) / 8, (γ1 ^ (5 : Nat)).im / 8⟩ : EInt) = γ2 ^ (5 : Nat) := by
-        have hre := congrArg EInt.re h8_γ2; have him := congrArg EInt.im h8_γ2
-        simp at hre him
-        apply ext <;> simp [← hre, ← him] <;> omega
-      rw [hq_eq] at h_re
-      exact eint_ne_signed_pow_of_norm_reject (fastNotFifthPowNat_sound h_re)
-        1 γ2 (.inl rfl) (one_mul _).symm
+      exact hBox25_spec σ τ γ2 hσ hnt_ge1 hnt_le hγ2_nz h8_eq
   · -- Odd Branch: ¬(2 ∣ₑ η) — 100% Unconditional via Proposition 4(2)!
     have hηp_odd : ¬(ofInt 2 ∣ₑ (η ^ p)) := not_two_dvd_pow h2η p
     have hαp1_odd : ¬(ofInt 2 ∣ₑ (α + 1)) := fun h2 =>
@@ -1561,6 +1612,15 @@ theorem prop6_no_nonunit_sq_plus_odd_prime (hATG : CoverXBoundSpec)
       · have := congrArg EInt.im hαp1_1; simp at this ⊢; omega
     exact hα hα0
 
+/-- **Proposition 6 Part I** specialized to `checkBox_2_5_k1 = true`. -/
+theorem prop6_no_nonunit_sq_plus_odd_prime (hATG : CoverXBoundSpec)
+    (hBox25 : checkBox_2_5_k1 = true)
+    {p : Nat} {δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (h5 : 5 ≤ p) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : α ^ (2 : Nat) + ofInt δ * (β ^ p) = 1) : False :=
+  prop6_no_nonunit_sq_plus_odd_prime_spec hATG (box_2_5_k1_of_cert hBox25) hp h5 hδ hα hβ huα heq
+
 /-! ## Section 5: Proposition 6 Part II — `(4, 4)` Same-Sign Branches -/
 
 def allUnitsList : List EInt := [1, -1, omega, -omega, omega2, -omega2]
@@ -1598,9 +1658,64 @@ def checkBox_4_4_pos : Bool :=
               let w : EInt := 1 - fastPow4E α
               fastNotFourthPowNat (norm w).toNat
 
-/-- No non-unit solutions to `α⁴ + β⁴ = 1` under `CoverXBoundSpec` and `checkBox_4_4_pos = true`. -/
-theorem prop6_no_nonunit_4_4_pos (hATG : CoverXBoundSpec)
-    (hBoxPos : checkBox_4_4_pos = true)
+theorem box_4_4_pos_of_cert (hBoxPos : checkBox_4_4_pos = true) :
+    ∀ (u1 γ1 β : EInt) (e1 : Nat),
+      IsUnitE u1 → e1 < 13 → 1 ≤ norm γ1 → norm γ1 ≤ 83 → β ≠ 0 →
+      3 ≤ norm ((1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) →
+      norm ((1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ≤ 47841287 →
+      ((1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ^ (4 : Nat) + β ^ (4 : Nat) ≠ 1 := by
+  intro u1 γ1 β e1 hu1 he1_lt13 hng_ge1 hng_le83 _hβ hna_ge3 hna_le heq
+  let α : EInt := (1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))
+  have hbox := lattice_box_of_norm_le hng_le83 (bMax := 10) (by decide)
+  have h_u := list_all_mem hBoxPos (mem_allUnitsList_of_isUnitE hu1)
+  have h_e1 := allBelow_sound h_u e1 he1_lt13
+  have h_im := forAllInt_sound h_e1 hbox.2.2.1 hbox.2.2.2
+  have h_re := forAllInt_sound h_im hbox.1 hbox.2.1
+  dsimp only at h_re
+  have hng_eq : γ1.re * γ1.re - γ1.re * γ1.im + γ1.im * γ1.im = norm γ1 := rfl
+  have hcond1 : (decide (norm γ1 < 1) || decide (norm γ1 > 83)) = false := by
+    cases h1 : decide (norm γ1 < 1) with
+    | true => exfalso; have := of_decide_eq_true h1; omega
+    | false =>
+      cases h2 : decide (norm γ1 > 83) with
+      | true => exfalso; have := of_decide_eq_true h2; omega
+      | false => rfl
+  rw [hng_eq, hcond1] at h_re
+  simp only [Bool.false_eq_true, ↓reduceIte] at h_re
+  have hg1_eta : (⟨γ1.re, γ1.im⟩ : EInt) = γ1 := by apply ext <;> rfl
+  rw [hg1_eta, fastPow4E_eq] at h_re
+  have hα_coord : (⟨1 + ((2 : Int) ^ e1) * (u1 * (γ1 ^ (4 : Nat))).re,
+                    ((2 : Int) ^ e1) * (u1 * (γ1 ^ (4 : Nat))).im⟩ : EInt) = α := by
+    change _ = (1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))
+    rw [← ofInt_pow 2 e1]
+    apply ext <;> simp <;> grind
+  rw [hα_coord] at h_re
+  have hna_ge3' : 3 ≤ norm α := hna_ge3
+  have hna_le' : norm α ≤ 47841287 := hna_le
+  have hcond2 : (decide (norm α < 3) || decide (norm α > 47841287)) = false := by
+    cases h1 : decide (norm α < 3) with
+    | true => exfalso; have := of_decide_eq_true h1; omega
+    | false =>
+      cases h2 : decide (norm α > 47841287) with
+      | true => exfalso; have := of_decide_eq_true h2; omega
+      | false => rfl
+  rw [hcond2, fastPow4E_eq] at h_re
+  simp only [Bool.false_eq_true, ↓reduceIte] at h_re
+  have hw_eq : 1 - α ^ (4 : Nat) = ofInt 1 * (β ^ (4 : Nat)) := by
+    rw [show ofInt 1 = (1 : EInt) from rfl, one_mul]
+    apply ext
+    · have := congrArg EInt.re heq; simp [α] at this ⊢; omega
+    · have := congrArg EInt.im heq; simp [α] at this ⊢; omega
+  exact eint_ne_signed_pow_of_norm_reject (fastNotFourthPowNat_sound h_re)
+    1 β (.inl rfl) hw_eq
+
+/-- No non-unit solutions to `α⁴ + β⁴ = 1` under `CoverXBoundSpec` and `box_4_4_pos`. -/
+theorem prop6_no_nonunit_4_4_pos_spec (hATG : CoverXBoundSpec)
+    (hBoxPos_spec : ∀ (u γ1 β : EInt) (e1 : Nat),
+      IsUnitE u → e1 < 13 → 1 ≤ norm γ1 → norm γ1 ≤ 83 → β ≠ 0 →
+      3 ≤ norm ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) →
+      norm ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ≤ 47841287 →
+      ((1 : EInt) + u * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))) ^ (4 : Nat) + β ^ (4 : Nat) ≠ 1)
     {α β : EInt} (hα : α ≠ 0) (hβ : β ≠ 0)
     (huα : ¬IsUnitE α) (heq : α ^ (4 : Nat) + β ^ (4 : Nat) = 1) : False := by
   have heq_signed : ofInt 1 * (α ^ (4 : Nat)) + ofInt 1 * (β ^ (4 : Nat)) = 1 := by
@@ -1718,47 +1833,15 @@ theorem prop6_no_nonunit_4_4_pos (hATG : CoverXBoundSpec)
     have h84_4 : (84 : Int) ^ (4 : Nat) = 49787136 := by decide
     have h6918 : (6918 : Int) * 6918 = 47858724 := rfl
     omega
-  have hbox := lattice_box_of_norm_le hng_le83 (bMax := 10) (by decide)
-  -- Discharge via checkBox_4_4_pos = true!
-  have h_u := list_all_mem hBoxPos (mem_allUnitsList_of_isUnitE hu1)
-  have h_e1 := allBelow_sound h_u e1 he1_lt13
-  have h_im := forAllInt_sound h_e1 hbox.2.2.1 hbox.2.2.2
-  have h_re := forAllInt_sound h_im hbox.1 hbox.2.1
-  dsimp only at h_re
-  have hng_eq : γ1.re * γ1.re - γ1.re * γ1.im + γ1.im * γ1.im = norm γ1 := rfl
-  have hcond1 : (decide (norm γ1 < 1) || decide (norm γ1 > 83)) = false := by
-    cases h1 : decide (norm γ1 < 1) with
-    | true => exfalso; have := of_decide_eq_true h1; omega
-    | false =>
-      cases h2 : decide (norm γ1 > 83) with
-      | true => exfalso; have := of_decide_eq_true h2; omega
-      | false => rfl
-  rw [hng_eq, hcond1] at h_re
-  simp only [Bool.false_eq_true, ↓reduceIte] at h_re
-  have hg1_eta : (⟨γ1.re, γ1.im⟩ : EInt) = γ1 := by apply ext <;> rfl
-  rw [hg1_eta, fastPow4E_eq] at h_re
-  have hα_coord : (⟨1 + ((2 : Int) ^ e1) * (u1 * (γ1 ^ (4 : Nat))).re,
-                    ((2 : Int) ^ e1) * (u1 * (γ1 ^ (4 : Nat))).im⟩ : EInt) = α := by
-    rw [hα_z]; change _ = 1 + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat))
-    rw [← ofInt_pow 2 e1]
-    apply ext <;> simp <;> grind
-  rw [hα_coord] at h_re
-  have hcond2 : (decide (norm α < 3) || decide (norm α > 47841287)) = false := by
-    cases h1 : decide (norm α < 3) with
-    | true => exfalso; have := of_decide_eq_true h1; omega
-    | false =>
-      cases h2 : decide (norm α > 47841287) with
-      | true => exfalso; have := of_decide_eq_true h2; omega
-      | false => rfl
-  rw [hcond2, fastPow4E_eq] at h_re
-  simp only [Bool.false_eq_true, ↓reduceIte] at h_re
-  have hw_eq : 1 - α ^ (4 : Nat) = ofInt 1 * (β ^ (4 : Nat)) := by
-    rw [show ofInt 1 = (1 : EInt) from rfl, one_mul]
-    apply ext
-    · have := congrArg EInt.re heq; simp at this ⊢; omega
-    · have := congrArg EInt.im heq; simp at this ⊢; omega
-  exact eint_ne_signed_pow_of_norm_reject (fastNotFourthPowNat_sound h_re)
-    1 β (.inl rfl) hw_eq
+  have hα_def : α = (1 : EInt) + u1 * ((ofInt 2) ^ e1) * (γ1 ^ (4 : Nat)) := hα_z
+  rw [hα_def] at hna_ge3 hna_le heq
+  exact hBoxPos_spec u1 γ1 β e1 hu1 he1_lt13 hng_ge1 hng_le83 hβ hna_ge3 hna_le heq
+
+theorem prop6_no_nonunit_4_4_pos (hATG : CoverXBoundSpec)
+    (hBoxPos : checkBox_4_4_pos = true)
+    {α β : EInt} (hα : α ≠ 0) (hβ : β ≠ 0)
+    (huα : ¬IsUnitE α) (heq : α ^ (4 : Nat) + β ^ (4 : Nat) = 1) : False :=
+  prop6_no_nonunit_4_4_pos_spec hATG (box_4_4_pos_of_cert hBoxPos) hα hβ huα heq
 
 /-! ### Same-Negative-Sign `(4, 4)-` (`α⁴ + β⁴ + 1 = 0`) -/
 
@@ -1993,37 +2076,16 @@ def checkBox_4_4_neg : Bool :=
           let w : EInt := -1 - fastPow4E α
           fastNotFourthPowNat (norm w).toNat
 
-/-- No non-unit solutions to `-α⁴ - β⁴ = 1` (`α⁴ + β⁴ + 1 = 0`) under `CoverXBoundSpec` and `checkBox_4_4_neg = true`. -/
-theorem prop6_no_nonunit_4_4_neg (hATG : CoverXBoundSpec)
-    (hBoxNeg : checkBox_4_4_neg = true)
-    {α β : EInt} (hα : α ≠ 0) (hβ : β ≠ 0)
-    (huα : ¬IsUnitE α)
-    (heq : ofInt (-1) * (α ^ (4 : Nat)) + ofInt (-1) * (β ^ (4 : Nat)) = 1) : False := by
-  have huβ : ¬IsUnitE β := fun hb =>
-    huα ((lemma1_unit_isolation (by decide) (by decide) (.inr rfl) (.inr rfl) hα hβ heq).1.mpr hb)
-  have hb_atg := catalan_atg_norm_bound_102 hATG (by decide) (by decide)
-    (.inr rfl) (.inr rfl) hα hβ heq
-  have hsum : α ^ (4 : Nat) + β ^ (4 : Nat) + 1 = 0 := by
-    apply ext
-    · have := congrArg EInt.re heq; simp at this ⊢; omega
-    · have := congrArg EInt.im heq; simp at this ⊢; omega
-  obtain ⟨α', β', hnorm_or, huα', hβ', hsum', hre4, him4, hnot3⟩ :=
-    mod16_mod3_sieve_4_4_neg hβ huα huβ hsum
-  have hα'_nz : α' ≠ 0 := fun h0 => by
-    subst h0
-    have : (0 : EInt).im % 4 = 0 := rfl
-    omega
-  have hna'_102 : (norm α') ^ (4 : Nat) < (2 : Int) ^ (102 : Nat) := by
-    rcases hnorm_or with h1 | h2
-    · rw [h1]; exact hb_atg.1
-    · rw [h2]; exact hb_atg.2
-  have hna'_ge3 : 3 ≤ norm α' := norm_ge_three_of_nonunit hα'_nz huα'
-  have hna'_le : norm α' ≤ 47841287 := by
-    by_contra hgt
-    have hge : (47841288 : Int) ≤ norm α' := by omega
-    have hpow := int_pow_ge_of_ge (by decide) hge 4
-    have hbig : (2 : Int) ^ (102 : Nat) ≤ (47841288 : Int) ^ (4 : Nat) := by decide
-    omega
+theorem box_4_4_neg_of_cert (hBoxNeg : checkBox_4_4_neg = true) :
+    ∀ (α' β' : EInt),
+      3 ≤ norm α' → norm α' ≤ 47841287 → β' ≠ 0 →
+      (4 : Int) ∣ α'.re → (4 : Int) ∣ (α'.im - 1) → ¬((3 : Int) ∣ (α'.re + α'.im)) →
+      α' ^ (4 : Nat) + β' ^ (4 : Nat) + 1 ≠ 0 := by
+  intro α' β' hna'_ge3 hna'_le _hβ' ⟨ka0, hka0⟩ ⟨kb0, hkb0⟩ hnot3_dvd hsum'
+  have hre4 : α'.re % 4 = 0 := by omega
+  have him4 : α'.im % 4 = 1 := by omega
+  have hnot3 : (α'.re + α'.im) % 3 ≠ 0 := fun h0 =>
+    hnot3_dvd ⟨(α'.re + α'.im) / 3, by omega⟩
   have hbox := lattice_box_of_norm_le hna'_le (bMax := 7986) (by decide)
   let ka := α'.re / 4
   let kb := (α'.im - 1) / 4
@@ -2057,6 +2119,66 @@ theorem prop6_no_nonunit_4_4_neg (hATG : CoverXBoundSpec)
     · have := congrArg EInt.im hsum'; simp at this ⊢; omega
   exact eint_ne_signed_pow_of_norm_reject (fastNotFourthPowNat_sound h2)
     1 β' (.inl rfl) hw_eq
+
+/-- No non-unit solutions to `-α⁴ - β⁴ = 1` (`α⁴ + β⁴ + 1 = 0`) under `CoverXBoundSpec` and `box_4_4_neg`. -/
+theorem prop6_no_nonunit_4_4_neg_spec (hATG : CoverXBoundSpec)
+    (hBoxNeg_spec : ∀ (α β : EInt),
+      3 ≤ norm α → norm α ≤ 47841287 → β ≠ 0 →
+      (4 : Int) ∣ α.re → (4 : Int) ∣ (α.im - 1) → ¬((3 : Int) ∣ (α.re + α.im)) →
+      α ^ (4 : Nat) + β ^ (4 : Nat) + 1 ≠ 0)
+    {α β : EInt} (hα : α ≠ 0) (hβ : β ≠ 0)
+    (huα : ¬IsUnitE α)
+    (heq : ofInt (-1) * (α ^ (4 : Nat)) + ofInt (-1) * (β ^ (4 : Nat)) = 1) : False := by
+  have huβ : ¬IsUnitE β := fun hb =>
+    huα ((lemma1_unit_isolation (by decide) (by decide) (.inr rfl) (.inr rfl) hα hβ heq).1.mpr hb)
+  have hb_atg := catalan_atg_norm_bound_102 hATG (by decide) (by decide)
+    (.inr rfl) (.inr rfl) hα hβ heq
+  have hsum : α ^ (4 : Nat) + β ^ (4 : Nat) + 1 = 0 := by
+    apply ext
+    · have := congrArg EInt.re heq; simp at this ⊢; omega
+    · have := congrArg EInt.im heq; simp at this ⊢; omega
+  obtain ⟨α', β', hnorm_or, huα', hβ', hsum', hre4, him4, hnot3⟩ :=
+    mod16_mod3_sieve_4_4_neg hβ huα huβ hsum
+  have hα'_nz : α' ≠ 0 := fun h0 => by
+    subst h0
+    have : (0 : EInt).im % 4 = 0 := rfl
+    omega
+  have hna'_102 : (norm α') ^ (4 : Nat) < (2 : Int) ^ (102 : Nat) := by
+    rcases hnorm_or with h1 | h2
+    · rw [h1]; exact hb_atg.1
+    · rw [h2]; exact hb_atg.2
+  have hna'_ge3 : 3 ≤ norm α' := norm_ge_three_of_nonunit hα'_nz huα'
+  have hna'_le : norm α' ≤ 47841287 := by
+    by_contra hgt
+    have hge : (47841288 : Int) ≤ norm α' := by omega
+    have hpow := int_pow_ge_of_ge (by decide) hge 4
+    have hbig : (2 : Int) ^ (102 : Nat) ≤ (47841288 : Int) ^ (4 : Nat) := by decide
+    omega
+  exact hBoxNeg_spec α' β' hna'_ge3 hna'_le hβ'
+    ⟨α'.re / 4, by omega⟩ ⟨(α'.im - 1) / 4, by omega⟩
+    (fun ⟨c, hc⟩ => by omega) hsum'
+
+theorem prop6_no_nonunit_4_4_neg (hATG : CoverXBoundSpec)
+    (hBoxNeg : checkBox_4_4_neg = true)
+    {α β : EInt} (hα : α ≠ 0) (hβ : β ≠ 0)
+    (huα : ¬IsUnitE α)
+    (heq : ofInt (-1) * (α ^ (4 : Nat)) + ofInt (-1) * (β ^ (4 : Nat)) = 1) : False :=
+  prop6_no_nonunit_4_4_neg_spec hATG (box_4_4_neg_of_cert hBoxNeg) hα hβ huα heq
+
+theorem prop6_no_nonunit_4_4_spec (hATG : CoverXBoundSpec)
+    (hSpec : FiniteATGSearchSpec)
+    {ε δ : Int} {α β : EInt}
+    (hε : IsSign ε) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0)
+    (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ (4 : Nat)) = 1) : False := by
+  rcases hε with rfl | rfl <;> rcases hδ with rfl | rfl
+  · have hpos : α ^ (4 : Nat) + β ^ (4 : Nat) = 1 := by
+      rw [show ofInt 1 = (1 : EInt) from rfl, one_mul, one_mul] at heq
+      exact heq
+    exact prop6_no_nonunit_4_4_pos_spec hATG hSpec.box_4_4_pos hα hβ huα hpos
+  · exact no_catalan_4_4_diff_signs (.inl rfl) (.inr rfl) rfl hα hβ heq
+  · exact no_catalan_4_4_diff_signs (.inr rfl) (.inl rfl) rfl hα hβ heq
+  · exact prop6_no_nonunit_4_4_neg_spec hATG hSpec.box_4_4_neg hα hβ huα heq
 
 /-- Unified `(4, 4)` non-unit impossibility across all 4 sign combinations `(ε, δ) ∈ {±1}²`. -/
 theorem prop6_no_nonunit_4_4 (hATG : CoverXBoundSpec)
@@ -2204,23 +2326,33 @@ def checkBox_4_p : Bool :=
           fastNotFourthPowNat (norm wPlus).toNat &&
           fastNotFourthPowNat (norm wMinus).toNat
 
-/-- No non-unit solutions to `ε α⁴ + δ β^p = 1` (`p ≥ 5` odd prime) under `CoverXBoundSpec` and `checkBox_4_p = true`. -/
-theorem prop6_no_nonunit_4_p (hATG : CoverXBoundSpec)
-    (hBox4p : checkBox_4_p = true)
-    {p : Nat} {ε δ : Int} {α β : EInt}
-    (hp : IsNatPrime p) (h5 : 5 ≤ p) (hε : IsSign ε) (hδ : IsSign δ)
-    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
-    (heq : ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ p) = 1) : False := by
-  have ⟨hp_odd, _⟩ := prime_ge_five_odd_and_not3 hp h5
-  have huβ : ¬IsUnitE β := fun hb =>
-    huα ((lemma1_unit_isolation (by decide) (by omega) hε hδ hα hβ heq).1.mpr hb)
-  have hnb_ge3 : 3 ≤ norm β := norm_ge_three_of_nonunit hβ huβ
-  have hnb_102 := (catalan_atg_norm_bound_102 hATG (by decide) (by omega) hε hδ hα hβ heq).2
-  have hp_mem : p ∈ primes5To61 := odd_prime_in_primes5To61_of_pow_lt_102 hp h5 hnb_ge3 hnb_102
-  obtain ⟨maxN, bMax, hrow_mem, hp_lt256, hnb_le, hb_bound⟩ := lookup_primeBoxTable hp_mem hnb_102
-  obtain ⟨β', hnb'_eq, him_nn, him0_re, hpow_pm⟩ := half_lattice_odd_pow hβ hp_odd
-  have hnb'_ge3 : 3 ≤ norm β' := by rw [hnb'_eq]; exact hnb_ge3
-  have hnb'_le : norm β' ≤ maxN := by rw [hnb'_eq]; exact hnb_le
+private theorem primes5To61_le61_spec :
+    primes5To61.all (fun p => decide (p ≤ 61)) = true := by decide
+
+private theorem prime_in_primes5To61_of_le61 {p : Nat}
+    (hp : IsNatPrime p) (h5 : 5 ≤ p) (hle : p ≤ 61) : p ∈ primes5To61 := by
+  have hsieve := of_decide_eq_true (allBelow_sound primes_up_to_64_sieve p (by omega))
+  rcases hsieve with hlt5 | h2 | h3 | h5d | h7d | hmem
+  · omega
+  · exfalso; rcases hp.2 2 ⟨p / 2, by omega⟩ with h | h <;> omega
+  · exfalso; rcases hp.2 3 ⟨p / 3, by omega⟩ with h | h <;> omega
+  · rcases hp.2 5 ⟨p / 5, by omega⟩ with h | h
+    · omega
+    · subst h; decide
+  · rcases hp.2 7 ⟨p / 7, by omega⟩ with h | h
+    · omega
+    · subst h; decide
+  · exact hmem
+
+theorem box_4_p_of_cert (hBox4p : checkBox_4_p = true) :
+    ∀ (p : Nat) (ε δ : Int) (α β' : EInt),
+      IsNatPrime p → 5 ≤ p → p ≤ 61 → IsSign ε → IsSign δ →
+      α ≠ 0 → 3 ≤ norm β' → (norm β') ^ p < (2 : Int) ^ (102 : Nat) →
+      0 ≤ β'.im → (β'.im = 0 → 1 ≤ β'.re) →
+      ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β' ^ p) ≠ 1 := by
+  intro p ε δ α β' hp h5 hle61 hε hδ _hα hnb'_ge3 hnb_102 him_nn him0_re heq
+  have hp_mem : p ∈ primes5To61 := prime_in_primes5To61_of_le61 hp h5 hle61
+  obtain ⟨maxN, bMax, hrow_mem, hp_lt256, hnb'_le, hb_bound⟩ := lookup_primeBoxTable hp_mem hnb_102
   have hbox := lattice_box_of_norm_le hnb'_le hb_bound
   have h1 := list_all_mem (x := (p, maxN, bMax)) hBox4p hrow_mem
   have h_im := forAllInt_sound h1 him_nn hbox.2.2.2
@@ -2249,29 +2381,60 @@ theorem prop6_no_nonunit_4_p (hATG : CoverXBoundSpec)
   have hboth : fastNotFourthPowNat (norm (1 + β' ^ p)).toNat = true ∧
                fastNotFourthPowNat (norm (1 - β' ^ p)).toNat = true := by
     simpa [Bool.and_eq_true] using h_re
-  -- Now 1 - ofInt δ * (β^p) is either 1 + β'^p or 1 - β'^p!
   have hw_cases : ofInt ε * (α ^ (4 : Nat)) = 1 + β' ^ p ∨
                   ofInt ε * (α ^ (4 : Nat)) = 1 - β' ^ p := by
-    rcases hδ with rfl | rfl <;> rcases hpow_pm with hp_pos | hp_neg
+    rcases hδ with rfl | rfl
     · right
       apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_pos; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_pos; simp at *; omega
+      · have r1 := congrArg EInt.re heq; simp at *; omega
+      · have i1 := congrArg EInt.im heq; simp at *; omega
     · left
       apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_neg; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_neg; simp at *; omega
-    · left
-      apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_pos; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_pos; simp at *; omega
-    · right
-      apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_neg; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_neg; simp at *; omega
+      · have r1 := congrArg EInt.re heq; simp at *; omega
+      · have i1 := congrArg EInt.im heq; simp at *; omega
   rcases hw_cases with hw_p | hw_m
   · exact eint_ne_signed_pow_of_norm_reject (fastNotFourthPowNat_sound hboth.1) ε α hε hw_p.symm
   · exact eint_ne_signed_pow_of_norm_reject (fastNotFourthPowNat_sound hboth.2) ε α hε hw_m.symm
+
+/-- No non-unit solutions to `ε α⁴ + δ β^p = 1` (`p ≥ 5` odd prime) under `CoverXBoundSpec` and `box_4_p`. -/
+theorem prop6_no_nonunit_4_p_spec (hATG : CoverXBoundSpec)
+    (hBox4p_spec : ∀ (p : Nat) (ε δ : Int) (α β : EInt),
+      IsNatPrime p → 5 ≤ p → p ≤ 61 → IsSign ε → IsSign δ →
+      α ≠ 0 → 3 ≤ norm β → (norm β) ^ p < (2 : Int) ^ (102 : Nat) →
+      0 ≤ β.im → (β.im = 0 → 1 ≤ β.re) →
+      ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ p) ≠ 1)
+    {p : Nat} {ε δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (h5 : 5 ≤ p) (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ p) = 1) : False := by
+  have ⟨hp_odd, _⟩ := prime_ge_five_odd_and_not3 hp h5
+  have huβ : ¬IsUnitE β := fun hb =>
+    huα ((lemma1_unit_isolation (by decide) (by omega) hε hδ hα hβ heq).1.mpr hb)
+  have hnb_ge3 : 3 ≤ norm β := norm_ge_three_of_nonunit hβ huβ
+  have hnb_102 := (catalan_atg_norm_bound_102 hATG (by decide) (by omega) hε hδ hα hβ heq).2
+  have hp_mem : p ∈ primes5To61 := odd_prime_in_primes5To61_of_pow_lt_102 hp h5 hnb_ge3 hnb_102
+  have hp_le61 : p ≤ 61 := of_decide_eq_true (list_all_mem (x := p) primes5To61_le61_spec hp_mem)
+  obtain ⟨β', hnb'_eq, him_nn, him0_re, hpow_pm⟩ := half_lattice_odd_pow hβ hp_odd
+  have hnb'_ge3 : 3 ≤ norm β' := by rw [hnb'_eq]; exact hnb_ge3
+  have hnb'_102 : (norm β') ^ p < (2 : Int) ^ (102 : Nat) := by rw [hnb'_eq]; exact hnb_102
+  rcases hpow_pm with hp_pos | hp_neg
+  · have heq' : ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β' ^ p) = 1 := by
+      rw [hp_pos]; exact heq
+    exact hBox4p_spec p ε δ α β' hp h5 hp_le61 hε hδ hα hnb'_ge3 hnb'_102 him_nn him0_re heq'
+  · have heq' : ofInt ε * (α ^ (4 : Nat)) + ofInt (-δ) * (β' ^ p) = 1 := by
+      rw [hp_neg]
+      apply ext
+      · have := congrArg EInt.re heq; simp at this ⊢; grind
+      · have := congrArg EInt.im heq; simp at this ⊢; grind
+    exact hBox4p_spec p ε (-δ) α β' hp h5 hp_le61 hε (neg_isSign hδ) hα hnb'_ge3 hnb'_102 him_nn him0_re heq'
+
+theorem prop6_no_nonunit_4_p (hATG : CoverXBoundSpec)
+    (hBox4p : checkBox_4_p = true)
+    {p : Nat} {ε δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (h5 : 5 ≤ p) (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ p) = 1) : False :=
+  prop6_no_nonunit_4_p_spec hATG (box_4_p_of_cert hBox4p) hp h5 hε hδ hα hβ huα heq
 
 /-- Finite ATG box certificate for `(q, p)` with `5 ≤ p < q ≤ 61` (`45,984` half-lattice points for `7 ≤ q ≤ 61`). -/
 def checkBox_q_p_lt : Bool :=
@@ -2293,30 +2456,22 @@ def checkBox_q_p_lt : Bool :=
               if p ≥ q then true
               else notNatPowCert nPlus p && notNatPowCert nMinus p
 
-private theorem prop6_no_nonunit_q_p_lt (hATG : CoverXBoundSpec)
-    (hBoxQP : checkBox_q_p_lt = true)
-    {p q : Nat} {ε δ : Int} {α β : EInt}
-    (hp : IsNatPrime p) (hq : IsNatPrime q) (h5p : 5 ≤ p) (hpq : p < q)
-    (hε : IsSign ε) (hδ : IsSign δ)
-    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
-    (heq : ofInt ε * (α ^ q) + ofInt δ * (β ^ p) = 1) : False := by
+theorem box_q_p_lt_of_cert (hBoxQP : checkBox_q_p_lt = true) :
+    ∀ (p q : Nat) (ε δ : Int) (α' β : EInt),
+      IsNatPrime p → IsNatPrime q → 5 ≤ p → p < q → q ≤ 61 →
+      IsSign ε → IsSign δ →
+      3 ≤ norm α' → (norm α') ^ q < (2 : Int) ^ (102 : Nat) →
+      0 ≤ α'.im → (α'.im = 0 → 1 ≤ α'.re) → β ≠ 0 →
+      ofInt ε * (α' ^ q) + ofInt δ * (β ^ p) ≠ 1 := by
+  intro p q ε δ α' β hp hq h5p hpq hq61 hε hδ hna'_ge3 hb_atg_q him_nn him0_re _hβ heq
   have h5q : 5 ≤ q := by omega
-  have ⟨hq_odd, _⟩ := prime_ge_five_odd_and_not3 hq h5q
-  have huβ : ¬IsUnitE β := fun hb =>
-    huα ((lemma1_unit_isolation (by omega) (by omega) hε hδ hα hβ heq).1.mpr hb)
-  have hna_ge3 : 3 ≤ norm α := norm_ge_three_of_nonunit hα huα
-  have hnb_ge3 : 3 ≤ norm β := norm_ge_three_of_nonunit hβ huβ
-  have hb_atg := catalan_atg_norm_bound_102 hATG (by omega) (by omega) hε hδ hα hβ heq
-  have hq_mem : q ∈ primes5To61 := odd_prime_in_primes5To61_of_pow_lt_102 hq h5q hna_ge3 hb_atg.1
-  have hp_mem : p ∈ primes5To61 := odd_prime_in_primes5To61_of_pow_lt_102 hp h5p hnb_ge3 hb_atg.2
+  have hq_mem : q ∈ primes5To61 := prime_in_primes5To61_of_le61 hq h5q hq61
+  have hp_mem : p ∈ primes5To61 := prime_in_primes5To61_of_le61 hp h5p (by omega)
   have hq_ge7 : 7 ≤ q := by
     have : q ≠ 5 := by omega
     have : q ≠ 6 := fun h6 => by subst h6; rcases hq.2 2 ⟨3, rfl⟩ with h | h <;> omega
     omega
-  obtain ⟨maxNa, bMax, hrow_mem, hq_lt256, hna_le, hb_bound⟩ := lookup_primeBoxTable hq_mem hb_atg.1
-  obtain ⟨α', hna'_eq, him_nn, him0_re, hpow_pm⟩ := half_lattice_odd_pow hα hq_odd
-  have hna'_ge3 : 3 ≤ norm α' := by rw [hna'_eq]; exact hna_ge3
-  have hna'_le : norm α' ≤ maxNa := by rw [hna'_eq]; exact hna_le
+  obtain ⟨maxNa, bMax, hrow_mem, hq_lt256, hna'_le, hb_bound⟩ := lookup_primeBoxTable hq_mem hb_atg_q
   have hbox := lattice_box_of_norm_le hna'_le hb_bound
   have h1 := list_all_mem (x := (q, maxNa, bMax)) hBoxQP hrow_mem
   have hnq7 : ¬(q < 7) := by omega
@@ -2351,26 +2506,59 @@ private theorem prop6_no_nonunit_q_p_lt (hATG : CoverXBoundSpec)
     simpa [Bool.and_eq_true] using hp_check
   have hw_cases : ofInt δ * (β ^ p) = 1 + α' ^ q ∨
                   ofInt δ * (β ^ p) = 1 - α' ^ q := by
-    rcases hε with rfl | rfl <;> rcases hpow_pm with hp_pos | hp_neg
+    rcases hε with rfl | rfl
     · right
       apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_pos; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_pos; simp at *; omega
+      · have r1 := congrArg EInt.re heq; simp at *; omega
+      · have i1 := congrArg EInt.im heq; simp at *; omega
     · left
       apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_neg; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_neg; simp at *; omega
-    · left
-      apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_pos; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_pos; simp at *; omega
-    · right
-      apply ext
-      · have r1 := congrArg EInt.re heq; have r2 := congrArg EInt.re hp_neg; simp at *; omega
-      · have i1 := congrArg EInt.im heq; have i2 := congrArg EInt.im hp_neg; simp at *; omega
+      · have r1 := congrArg EInt.re heq; simp at *; omega
+      · have i1 := congrArg EInt.im heq; simp at *; omega
   rcases hw_cases with hw_p | hw_m
   · exact eint_ne_signed_pow_of_norm_reject (notNatPowCert_sound (by omega) hboth.1) δ β hδ hw_p.symm
   · exact eint_ne_signed_pow_of_norm_reject (notNatPowCert_sound (by omega) hboth.2) δ β hδ hw_m.symm
+
+private theorem prop6_no_nonunit_q_p_lt_spec (hATG : CoverXBoundSpec)
+    (hBoxQP_spec : ∀ (p q : Nat) (ε δ : Int) (α β : EInt),
+      IsNatPrime p → IsNatPrime q → 5 ≤ p → p < q → q ≤ 61 →
+      IsSign ε → IsSign δ →
+      3 ≤ norm α → (norm α) ^ q < (2 : Int) ^ (102 : Nat) →
+      0 ≤ α.im → (α.im = 0 → 1 ≤ α.re) → β ≠ 0 →
+      ofInt ε * (α ^ q) + ofInt δ * (β ^ p) ≠ 1)
+    {p q : Nat} {ε δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (hq : IsNatPrime q) (h5p : 5 ≤ p) (hpq : p < q)
+    (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ q) + ofInt δ * (β ^ p) = 1) : False := by
+  have h5q : 5 ≤ q := by omega
+  have ⟨hq_odd, _⟩ := prime_ge_five_odd_and_not3 hq h5q
+  have hna_ge3 : 3 ≤ norm α := norm_ge_three_of_nonunit hα huα
+  have hb_atg := catalan_atg_norm_bound_102 hATG (by omega) (by omega) hε hδ hα hβ heq
+  have hq_mem : q ∈ primes5To61 := odd_prime_in_primes5To61_of_pow_lt_102 hq h5q hna_ge3 hb_atg.1
+  have hq_le61 : q ≤ 61 := of_decide_eq_true (list_all_mem (x := q) primes5To61_le61_spec hq_mem)
+  obtain ⟨α', hna'_eq, him_nn, him0_re, hpow_pm⟩ := half_lattice_odd_pow hα hq_odd
+  have hna'_ge3 : 3 ≤ norm α' := by rw [hna'_eq]; exact hna_ge3
+  have hna'_102 : (norm α') ^ q < (2 : Int) ^ (102 : Nat) := by rw [hna'_eq]; exact hb_atg.1
+  rcases hpow_pm with hp_pos | hp_neg
+  · have heq' : ofInt ε * (α' ^ q) + ofInt δ * (β ^ p) = 1 := by
+      rw [hp_pos]; exact heq
+    exact hBoxQP_spec p q ε δ α' β hp hq h5p hpq hq_le61 hε hδ hna'_ge3 hna'_102 him_nn him0_re hβ heq'
+  · have heq' : ofInt (-ε) * (α' ^ q) + ofInt δ * (β ^ p) = 1 := by
+      rw [hp_neg]
+      apply ext
+      · have := congrArg EInt.re heq; simp at this ⊢; grind
+      · have := congrArg EInt.im heq; simp at this ⊢; grind
+    exact hBoxQP_spec p q (-ε) δ α' β hp hq h5p hpq hq_le61 (neg_isSign hε) hδ hna'_ge3 hna'_102 him_nn him0_re hβ heq'
+
+private theorem prop6_no_nonunit_q_p_lt (hATG : CoverXBoundSpec)
+    (hBoxQP : checkBox_q_p_lt = true)
+    {p q : Nat} {ε δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (hq : IsNatPrime q) (h5p : 5 ≤ p) (hpq : p < q)
+    (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ q) + ofInt δ * (β ^ p) = 1) : False :=
+  prop6_no_nonunit_q_p_lt_spec hATG (box_q_p_lt_of_cert hBoxQP) hp hq h5p hpq hε hδ hα hβ huα heq
 
 /-- Unified `(q, p)` (`p, q ≥ 5` odd primes, equal or distinct) non-unit impossibility:
     uses Proposition 4(1) unconditionally when `q = p`, and `checkBox_q_p_lt` when `q ≠ p`. -/
@@ -2441,5 +2629,53 @@ theorem unpack_finiteATGSearchCert (h : FiniteATGSearchCert) :
     simpa [Bool.and_eq_true] using h
   rcases h' with ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩
   exact ⟨h1, h2, h3, h4, h5⟩
+
+theorem prop6_no_nonunit_q_p_spec (hATG : CoverXBoundSpec)
+    (hSpec : FiniteATGSearchSpec)
+    {p q : Nat} {ε δ : Int} {α β : EInt}
+    (hp : IsNatPrime p) (hq : IsNatPrime q) (h5p : 5 ≤ p) (h5q : 5 ≤ q)
+    (hε : IsSign ε) (hδ : IsSign δ)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (huα : ¬IsUnitE α)
+    (heq : ofInt ε * (α ^ q) + ofInt δ * (β ^ p) = 1) : False := by
+  by_cases hpq_eq : q = p
+  · subst hpq_eq
+    have ⟨hq_odd, _⟩ := prime_ge_five_odd_and_not3 hq h5q
+    let γ2 := ofInt ε * α
+    let γ1 := ofInt (-δ) * β
+    have hnegδ : IsSign (-δ) := neg_isSign hδ
+    have hγ2_nz : γ2 ≠ 0 := by
+      change ofInt ε * α ≠ 0; intro h0
+      rcases mul_eq_zero h0 with h1 | h2
+      · rcases hε with rfl | rfl <;> revert h1 <;> decide
+      · exact hα h2
+    have hγ1_nz : γ1 ≠ 0 := by
+      change ofInt (-δ) * β ≠ 0; intro h0
+      rcases mul_eq_zero h0 with h1 | h2
+      · rcases hδ with rfl | rfl <;> revert h1 <;> decide
+      · exact hβ h2
+    have hdiff1 : γ2 ^ q - γ1 ^ q = 1 := by
+      dsimp [γ2, γ1]
+      rw [mul_pow, mul_pow, sign_odd_pow_int hε hq_odd, sign_odd_pow_int hnegδ hq_odd]
+      apply ext
+      · have := congrArg EInt.re heq; simp at this ⊢; grind
+      · have := congrArg EInt.im heq; simp at this ⊢; grind
+    have ⟨_, hu2⟩ := prop4_same_odd_prime_diff_one hq h5q hγ1_nz hγ2_nz hdiff1
+    have hn2 : norm γ2 = 1 := (isUnitE_iff_norm_eq_one γ2).mp hu2
+    dsimp [γ2] at hn2
+    rw [norm_mul, (isUnitE_iff_norm_eq_one (ofInt ε)).mp (isUnitE_ofInt_sign hε), Int.one_mul] at hn2
+    exact huα ((isUnitE_iff_norm_eq_one α).mpr hn2)
+  · by_cases hlt : p < q
+    · exact prop6_no_nonunit_q_p_lt_spec hATG hSpec.box_q_p_lt hp hq h5p hlt hε hδ hα hβ huα heq
+    · have hgt : q < p := by omega
+      have huβ : ¬IsUnitE β := fun hb =>
+        huα ((lemma1_unit_isolation (by omega) (by omega) hε hδ hα hβ heq).1.mpr hb)
+      have heq_swap : ofInt δ * (β ^ p) + ofInt ε * (α ^ q) = 1 := by
+        rw [add_comm]; exact heq
+      exact prop6_no_nonunit_q_p_lt_spec hATG hSpec.box_q_p_lt hq hp h5q hgt hδ hε hβ hα huβ heq_swap
+
+theorem finiteATGSearchSpec_of_cert (h : FiniteATGSearchCert) : FiniteATGSearchSpec := by
+  have ⟨h1, h2, h3, h4, h5⟩ := unpack_finiteATGSearchCert h
+  exact ⟨box_2_5_k1_of_cert h1, box_4_4_pos_of_cert h2, box_4_4_neg_of_cert h3,
+         box_4_p_of_cert h4, box_q_p_lt_of_cert h5⟩
 
 end EisensteinCatalan

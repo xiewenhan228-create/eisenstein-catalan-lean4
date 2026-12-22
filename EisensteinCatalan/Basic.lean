@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-
   EisensteinCatalan/Basic.lean
   Exact arithmetic, Euclidean division, Bézout GCD, primality, and UFD coprime

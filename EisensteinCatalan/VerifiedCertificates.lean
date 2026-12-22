@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/VerifiedCertificates.lean
   Native-compiled finite ATG box verification (`FiniteATGSearchCert`) and
@@ -6,7 +8,10 @@
   `hATG : CoverXBoundSpec`.
 -/
 
-import EisensteinCatalan.MainTheorems
+public import EisensteinCatalan.MainTheorems
+public meta import EisensteinCatalan.FiniteExhaustion
+
+@[expose] public section
 
 namespace EisensteinCatalan
 

@@ -1,8 +1,12 @@
-import EisensteinCatalan
+module
+
+public import EisensteinCatalan
+
+@[expose] public section
 
 open EisensteinCatalan
 
-private def runTimedCheck (label : String) (f : Unit → Bool) : IO Bool := do
+def runTimedCheck (label : String) (f : Unit → Bool) : IO Bool := do
   let t0 ← IO.monoMsNow
   let ok := f ()
   let t1 ← IO.monoMsNow
@@ -12,7 +16,7 @@ private def runTimedCheck (label : String) (f : Unit → Bool) : IO Bool := do
 
 def main : IO UInt32 := do
   IO.println "=================================================================="
-  IO.println "  Lean 4.34.1 Formal Verification & Native Certificate Runner"
+  IO.println "  Lean 4.37.1 Formal Verification & Native Certificate Runner"
   IO.println "  Generalized Signed Catalan Equation over Z[zeta_3]"
   IO.println "=================================================================="
   let tStart ← IO.monoMsNow
@@ -27,7 +31,7 @@ def main : IO UInt32 := do
   IO.println "------------------------------------------------------------------"
   if allOk then
     IO.println s!"  ALL 6 FORMAL CERTIFICATES VERIFIED (total {tEnd - tStart} ms)"
-    IO.println "  Main Theorems compiled in Lean 4.34.1 with ZERO sorry & ZERO custom axioms."
+    IO.println "  Main Theorems compiled in Lean 4.37.1 with ZERO sorry & ZERO custom axioms."
     return 0
   else
     IO.println "  CERTIFICATE FAILURE DETECTED!"

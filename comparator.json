@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "EisensteinCatalanChallenge.chal_prop1_rational_audit",
+    "EisensteinCatalanChallenge.chal_lemma1_unit_solutions_exist_iff",
     "EisensteinCatalanChallenge.chal_prop2_no_signed_catalan_3_3",
     "EisensteinCatalanChallenge.chal_prop3_1_signed_2_3",
     "EisensteinCatalanChallenge.chal_prop3_1_signed_4_3",
@@ -10,15 +10,14 @@
     "EisensteinCatalanChallenge.chal_prop4_same_odd_prime_diff_one",
     "EisensteinCatalanChallenge.chal_prop5_no_mixed_3_p",
     "EisensteinCatalanChallenge.chal_theorem2_part3_even_minus_sq",
-    "EisensteinCatalanChallenge.chal_theorem1_from_ATG",
-    "EisensteinCatalanChallenge.chal_theorem2_part2_from_ATG",
-    "EisensteinCatalanChallenge.chal_corollary1_from_ATG"
+    "EisensteinCatalanChallenge.chal_theorem1_signed_eisenstein_catalan",
+    "EisensteinCatalanChallenge.chal_theorem2_part2_sq_plus_signed_pow",
+    "EisensteinCatalanChallenge.chal_corollary1_classical_eisenstein_catalan"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
-    "Classical.choice",
-    "Lean.ofReduceBool",
-    "Lean.trustCompiler"
+    "Classical.choice"
   ]
 }

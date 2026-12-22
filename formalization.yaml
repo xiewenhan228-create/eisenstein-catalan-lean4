@@ -1,109 +1,197 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
 version: "v0.4"
 
 project:
-  name: "EisensteinCatalan"
+  name: "Generalized Signed Catalan Equation over the Eisenstein Integers"
   description: >-
-    Dependency-free Lean 4 (v4.34.1) formalization (9,270+ lines, zero sorry,
-    zero custom axioms) classifying all solutions to the generalized signed
-    Catalan equation epsilon * alpha^m + delta * beta^n = 1 over the Eisenstein
-    integers Z[zeta_3] for all m, n >= 3 and major degree-2 infinite families.
-    All infinite-family algebraic reductions (Gauss cyclotomic cubic descent,
-    fraction-free elliptic 2- and 3-isogeny descents, chord-bisector conjugation,
-    and equilateral circumcenter equidistance) are proved unconditionally, while
-    the upstream December 2026 Cover-X spectral height inequality is cleanly
-    isolated as an explicit hypothesis parameter CoverXBoundSpec.
+    Dependency-free Lean 4 (v4.37.1) formalization studying the generalized
+    signed Catalan equation epsilon * alpha^m + delta * beta^n = 1 (with
+    epsilon, delta in {+1, -1}) over the ring of Eisenstein integers
+    Z[zeta_3] \ {0} (zeta_3 = e^(2*pi*i/3)). We prove unconditionally in the
+    Lean kernel: (1) complete classification and existence conditions for
+    cyclotomic unit solutions (Lemma 2.1); (2) impossibility of
+    epsilon * alpha^3 + delta * beta^3 = 1 via Gauss cyclotomic descent modulo
+    rho^4 = 9 (Proposition 3.1); (3) complete classifications of
+    epsilon * alpha^2 + delta * beta^3 = 1 and epsilon * alpha^4 + delta * beta^3 = 1,
+    capturing the ramified fourth-power promotion 9 = rho^4 (rho = 1 + 2*zeta_3,
+    rho^2 = -3), together with impossibility of alpha^2 + beta^4 = 1 via
+    fraction-free 2- and 3-isogeny descents (Theorem 1.2(1), Proposition 3.2);
+    (4) unit-forcing for gamma_2^p - gamma_1^p = 1 and impossibility of
+    epsilon * alpha^3 + delta * beta^p = 1 for all primes p >= 5 via chord-bisector
+    conjugation, 2-adic valuations, and equilateral circumcenter equidistance
+    (Propositions 3.3-3.4); and (5) impossibility of alpha^(2k) - beta^2 = 1 for
+    all k >= 1 (Theorem 1.2(3)). Finally, we formalize complete reductions of the
+    full m, n >= 3 classification (Theorem 1.1), alpha^2 + delta * beta^n = 1 for
+    n >= 3 (Theorem 1.2(2)), and the classical Catalan equation alpha^m - beta^n = 1
+    outside the unresolved Z[zeta_12] subfamily n = 2, gcd(m, 6) = 1 (Corollary 1.3),
+    explicitly parameterized by the upstream Cover-X spectral height bound
+    CoverXBoundSpec and the five finite terminal search boxes FiniteATGSearchSpec
+    (which are separately discharged via native_decide in VerifiedCertificates.lean).
   authors:
     - "Xie Wenhan"
-
-license: "MIT"
-
-responsible_maintainers:
-  - "Xie Wenhan"
+  license: "MIT"
+  responsible_maintainers:
+    - "Xie Wenhan"
 
 classification:
   arxiv:
     - "math.NT"
-    - "cs.LO"
   msc2020:
     - "11D61"
     - "11D41"
     - "11R11"
-    - "68V20"
 
 sources:
   - title: "The Generalized Signed Catalan Equation over the Eisenstein Integers: Classification via Arithmetic Tensor Geometry and Lean 4 Formalization"
     authors:
       - "Xie Wenhan"
+    id: "https://doi.org/10.5281/zenodo.25498533"
     type: "paper"
-    location: "Theorems 1.1-1.2, Corollary 1.3, Lemma 2.1, Propositions 2.2-4.1"
+    location: "https://hexagonmath.org/2612.05561 (v2; Theorems 1.1-1.2, Corollary 1.3, Lemma 2.1, Propositions 3.1-4.1)"
     relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
   - title: "Beal's conjecture and primes of order three"
     authors:
       - "OpenAI"
-    type: "article"
-    location: "Section 3-7 Cover-X spectral height bound (isolated as CoverXBoundSpec)"
+    type: "paper"
+    location: "Sections 3-7 Cover-X spectral height inequality (isolated as explicit hypothesis CoverXBoundSpec)"
     relationship: "background"
+    note: >-
+      Supplies the upstream December 2026 Cover-X spectral height inequality on
+      primitive 4-full triples, which is not proved here and is instead isolated
+      as the explicit hypothesis parameter CoverXBoundSpec in the three
+      conditional main theorems.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
 
 status:
   scope: >-
-    Complete pure-kernel proofs of Lemma 1, Propositions 2-5, Theorem 2(1),
-    Theorem 2(3), and Proposition 1 rational logarithmic/cubic interval audits
-    (unconditional), together with complete reductions of Theorem 1, Theorem 2(2),
-    and Corollary 1 parameterized explicitly by CoverXBoundSpec (and discharged
-    over the five ATG finite boxes via VerifiedCertificates.lean).
-  main_results:
-    - declaration: "EisensteinCatalan.QRat.prop1_rational_audit_verified"
-      file: "EisensteinCatalan/UnitsAndATGBound.lean"
-      sorry_count: 0
-      axioms: []
-    - declaration: "EisensteinCatalan.prop2_no_signed_catalan_3_3"
-      file: "EisensteinCatalan/CubicDescent.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.prop3_1_signed_4_3"
-      file: "EisensteinCatalan/EllipticIsogeny.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.prop3_2_no_alpha2_plus_beta4_eq_one"
-      file: "EisensteinCatalan/EllipticIsogeny.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.prop4_same_odd_prime_diff_one"
-      file: "EisensteinCatalan/PrimeExponents.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.prop5_no_mixed_3_p"
-      file: "EisensteinCatalan/PrimeExponents.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.theorem1_signed_eisenstein_catalan"
-      file: "EisensteinCatalan/MainTheorems.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-    - declaration: "EisensteinCatalan.corollary1_classical_eisenstein_catalan"
-      file: "EisensteinCatalan/MainTheorems.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
+    Eight infinite-family algebraic classification and impossibility theorems
+    (Lemma 2.1, Propositions 3.1-3.4, Theorem 1.2(1), Theorem 1.2(3)) are proved
+    unconditionally in pure core Lean 4 using only standard axioms (propext,
+    Classical.choice, Quot.sound). Three global classification results
+    (Theorem 1.1, Theorem 1.2(2), Corollary 1.3) are proved in pure core Lean 4
+    in Solution.lean as explicit implications from CoverXBoundSpec (the upstream
+    Cover-X spectral height bound) and FiniteATGSearchSpec (absence of solutions
+    in the five tightly reduced finite lattice boxes of Proposition 4.1). In the
+    companion module EisensteinCatalan/VerifiedCertificates.lean,
+    FiniteATGSearchSpec is discharged computationally via native_decide, which
+    is excluded from Solution.lean because Palomar's independent kernels reject
+    Lean.ofReduceBool. In Corollary 1.3, the degree-2 subfamily alpha^m - beta^2 = 1
+    with gcd(m, 6) = 1 remains open and is explicitly excluded by the hypothesis
+    3 <= n \/ 2 | m \/ 3 | m.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+      framework: "OpenBot"
+      tool_setup: "AI-assisted Lean 4 proof authoring, refactoring to Lean v4.37.1 module system, and independent Python/C# exact integer cross-checks under human supervision"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Windows machine"
+      prompting_notes: "Iterative proof decomposition, fraction-free descent formalization, and explicit hypothesis isolation for external bounds and finite search certificates"
+  spend_usd: "not tracked"
+  notes: >-
+    Automated AI assistance was used to draft and port the dependency-free Lean 4
+    proofs and auxiliary Python/C# verification scripts. The human author and
+    maintainer (Xie Wenhan) verified all mathematical definitions, theorem
+    statements, hypothesis interfaces (CoverXBoundSpec and FiniteATGSearchSpec),
+    and proof architecture line-by-line.
+
+fidelity:
+  divergences: >-
+    Exact semantic match with the cited manuscript (paper/main.tex and
+    hexagon:2612.05561v2). In Comparator's pure-kernel Challenge/Solution pair,
+    both the external Cover-X height bound (CoverXBoundSpec) and the five
+    terminal finite lattice-box exclusions of Proposition 4.1
+    (FiniteATGSearchSpec) appear as explicit theorem parameters on Theorem 1.1,
+    Theorem 1.2(2), and Corollary 1.3 so that Solution.lean uses zero
+    Lean.ofReduceBool axioms; the repository also provides the compiled
+    native_decide discharge of FiniteATGSearchSpec in
+    EisensteinCatalan/VerifiedCertificates.lean and the zero-axiom rational
+    interval audit of the Cover-X constants in
+    EisensteinCatalan/UnitsAndATGBound.lean.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Xie Wenhan"
+  notes: >-
+    Complete line-by-line verification by the author of all top-level definitions
+    (EInt ring operations, norm, units, Bézout coprimality, primality,
+    CoverXBoundSpec, FiniteATGSearchSpec) and all 11 Challenge theorem statements
+    against the accompanying paper, supplemented by automated axiom auditing
+    (AuditAxioms.lean) and independent kernel verification (Lean 4.37.1 and con-ron).
+
+alignment:
+  namespace: "EisensteinCatalanChallenge"
+  statements:
+    - source: "Lemma 2.1 (Unit solution isolation and existence)"
+      lean: "EisensteinCatalanChallenge.chal_lemma1_unit_solutions_exist_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional iff criterion for unit solutions in Z[zeta_3]"
+    - source: "Proposition 3.1 ((3, 3) Gauss cyclotomic descent)"
+      lean: "EisensteinCatalanChallenge.chal_prop2_no_signed_catalan_3_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional impossibility of epsilon * alpha^3 + delta * beta^3 = 1 in Z[zeta_3] \\ {0}"
+    - source: "Theorem 1.2(1) / Proposition 3.2(1) ({2, 3} classification)"
+      lean: "EisensteinCatalanChallenge.chal_prop3_1_signed_2_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional classification of epsilon * alpha^2 + delta * beta^3 = 1 in Z[zeta_3] \\ {0}"
+    - source: "Proposition 3.2(1) ({3, 4} ramified rho^4 - 8 = 1 classification)"
+      lean: "EisensteinCatalanChallenge.chal_prop3_1_signed_4_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional classification of epsilon * alpha^4 + delta * beta^3 = 1 in Z[zeta_3] \\ {0}"
+    - source: "Proposition 3.2(2) ((2, 4) impossibility)"
+      lean: "EisensteinCatalanChallenge.chal_prop3_2_no_alpha2_plus_beta4_eq_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional impossibility of alpha^2 + beta^4 = 1 in Z[zeta_3] \\ {0}"
+    - source: "Proposition 3.3(1) (Equal odd prime exponents p >= 5)"
+      lean: "EisensteinCatalanChallenge.chal_prop4_same_odd_prime_diff_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof that gamma_2^p - gamma_1^p = 1 forces both bases to be units"
+    - source: "Proposition 3.4 (Mixed exponents {3, p}, p >= 5 prime)"
+      lean: "EisensteinCatalanChallenge.chal_prop5_no_mixed_3_p"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional impossibility of epsilon * alpha^3 + delta * beta^p = 1 in Z[zeta_3] \\ {0}"
+    - source: "Theorem 1.2(3) (Even power minus square)"
+      lean: "EisensteinCatalanChallenge.chal_theorem2_part3_even_minus_sq"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional impossibility of alpha^(2k) - beta^2 = 1 for all k >= 1"
+    - source: "Theorem 1.1 (Full m, n >= 3 signed Catalan classification)"
+      lean: "EisensteinCatalanChallenge.chal_theorem1_signed_eisenstein_catalan"
+      module: "Challenge"
+      status: "proved"
+      note: "Pure-kernel proof explicitly parameterized by CoverXBoundSpec and FiniteATGSearchSpec"
+    - source: "Theorem 1.2(2) (Square plus signed n-th power, n >= 3)"
+      lean: "EisensteinCatalanChallenge.chal_theorem2_part2_sq_plus_signed_pow"
+      module: "Challenge"
+      status: "proved"
+      note: "Pure-kernel proof explicitly parameterized by CoverXBoundSpec and FiniteATGSearchSpec"
+    - source: "Corollary 1.3 (Classical Catalan equation alpha^m - beta^n = 1)"
+      lean: "EisensteinCatalanChallenge.chal_corollary1_classical_eisenstein_catalan"
+      module: "Challenge"
+      status: "proved"
+      note: "Pure-kernel proof under 3 <= n \\/ 2 | m \\/ 3 | m, CoverXBoundSpec, and FiniteATGSearchSpec"
+
+acknowledgements: >-
+  Built purely on core Lean 4 (v4.37.1) without external library dependencies.

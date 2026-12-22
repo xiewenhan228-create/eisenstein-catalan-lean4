@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/EllipticIsogeny.lean
   Proposition 3 (100% Unconditional, Zero Custom Axioms, Zero Sorry):
@@ -12,7 +14,9 @@
         solutions in `Z[ζ₃] \ {0}`.
 -/
 
-import EisensteinCatalan.PrimeExponents
+public import EisensteinCatalan.PrimeExponents
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

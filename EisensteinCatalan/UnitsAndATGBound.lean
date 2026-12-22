@@ -1,3 +1,5 @@
+module
+
 /-
   EisensteinCatalan/UnitsAndATGBound.lean
   - Lemma 1: Strict isolation and complete classification of unit solutions in Z[ζ₃].
@@ -7,7 +9,9 @@
     together with the formal Cover-X height specification `CoverXBoundSpec`.
 -/
 
-import EisensteinCatalan.Basic
+public import EisensteinCatalan.Basic
+
+@[expose] public section
 
 namespace EisensteinCatalan
 
