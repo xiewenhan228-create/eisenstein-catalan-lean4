@@ -1458,7 +1458,7 @@ theorem prop6_no_nonunit_sq_plus_odd_prime (hATG : CoverXBoundSpec)
         (full4Away2Val3E_of_full4E hf1') hf2'_val3 (full4Away2Val3E_of_full4E hf3') hT3'_pm1).1
       have hT1'_def : T1' = γ1 ^ (5 : Nat) := rfl
       rw [hT1'_def, norm_pow] at hb_562
-      -- ((norm γ1)^5)^5 < 2^562 ⇒ norm γ1 ≤ 5,849,789 ≤ 2419^2!
+      -- ((norm γ1)^5)^5 < 2^562 ⇒ norm γ1 ≤ 5,849,978 ≤ 2419^2!
       have hNg_le : norm γ1 ≤ 2419 * 2419 := by
         by_contra hgt
         have hge : (5851562 : Int) ≤ norm γ1 := by
