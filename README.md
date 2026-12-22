@@ -8,8 +8,8 @@
 
 - **Author**: Xie Wenhan (Independent Researcher, `xiewenhan228@gmail.com`, ORCID: `0009-0003-1037-3361`)
 - **Toolchain**: `leanprover/lean4:v4.34.1` (`Lake 5.0.0`, 100% self-contained in core `Init`, zero Mathlib or third-party dependencies)
-- **Archive & DOI**: `https://github.com/xiewenhan228-create/eisenstein-catalan-lean4` (`Zenodo DOI pending v1.0.0 release`)
-- **Full Preprint**: [`paper/eisenstein_catalan_atg.pdf`](paper/eisenstein_catalan_atg.pdf) (pure `pdfLaTeX` source in [`paper/main.tex`](paper/main.tex))
+- **Archive & DOI**: `https://github.com/xiewenhan228-create/eisenstein-catalan-lean4` (`DOI: 10.5281/zenodo.25498533`)
+- **Preprint (`hexagon:2612.05561`)**: `https://hexagonmath.org/2612.05561` ([`paper/eisenstein_catalan_atg.pdf`](paper/eisenstein_catalan_atg.pdf), pure `pdfLaTeX` source in [`paper/main.tex`](paper/main.tex))
 
 ---
 

@@ -1,4 +1,4 @@
-﻿name = "EisensteinCatalan"
+name = "EisensteinCatalan"
 version = "1.0.0"
 defaultTargets = ["eisensteincatalan"]
 
