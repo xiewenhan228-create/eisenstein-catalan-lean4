@@ -5,12 +5,12 @@
 [![Sorry](https://img.shields.io/badge/sorry-0-brightgreen)](#kernel-axiom-audit-print-axioms)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-green.svg)](LICENSE)
 [![Manuscript: CC BY 4.0](https://img.shields.io/badge/Paper_License-CC_BY_4.0-lightgrey.svg)](paper/eisenstein_catalan_atg.pdf)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25498533.svg)](https://doi.org/10.5281/zenodo.25498533)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25600132.svg)](https://doi.org/10.5281/zenodo.25600132)
 
 - **Author**: Wenhan Xie (Independent Researcher, Langfang, Hebei, China, `xiewenhan228@gmail.com`, ORCID: `0009-0003-1037-3361`)
 - **Toolchain**: `leanprover/lean4:v4.37.1` (`Lake 5.0.0`, 100% self-contained in core `Init`, zero Mathlib or third-party dependencies)
 - **Repository**: `https://github.com/xiewenhan228-create/eisenstein-catalan-lean4`
-- **Zenodo Concept DOI (all versions)**: [`10.5281/zenodo.25498532`](https://doi.org/10.5281/zenodo.25498532) (`v1.0.0`: [`10.5281/zenodo.25498533`](https://doi.org/10.5281/zenodo.25498533))
+- **Zenodo Concept DOI (all versions)**: [`10.5281/zenodo.25498532`](https://doi.org/10.5281/zenodo.25498532) (`v2.0.0`: [`10.5281/zenodo.25600132`](https://doi.org/10.5281/zenodo.25600132) · `v1.0.0`: [`10.5281/zenodo.25498533`](https://doi.org/10.5281/zenodo.25498533))
 - **Palomar Registry & Preprint**: [`PALOMAR-2026-12-22-000093`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=1) · Hexagon [`2612.05561`](https://hexagonmath.org/2612.05561)
 - **Manuscript (`v2.0.0`)**: [`paper/eisenstein_catalan_atg.pdf`](paper/eisenstein_catalan_atg.pdf) (pure `pdfLaTeX` source in [`paper/main.tex`](paper/main.tex))
 
