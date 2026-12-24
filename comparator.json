@@ -12,6 +12,8 @@
     "EisensteinCatalanChallenge.chal_theorem2_part3_even_minus_sq",
     "EisensteinCatalanChallenge.chal_theorem1_signed_eisenstein_catalan",
     "EisensteinCatalanChallenge.chal_theorem2_part2_sq_plus_signed_pow",
+    "EisensteinCatalanChallenge.chal_theorem2_part4_pow_sub_sq",
+    "EisensteinCatalanChallenge.chal_theorem2_part5_neg_sq_add_signed_odd_pow",
     "EisensteinCatalanChallenge.chal_corollary1_classical_eisenstein_catalan"
   ],
   "definition_names": [],

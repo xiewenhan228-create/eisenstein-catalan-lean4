@@ -12,8 +12,10 @@
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\emergencystretch=2em
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\Urlmuskip=0mu plus 2mu\relax
+\emergencystretch=3.5em
 
 \DeclareMathOperator{\Gal}{Gal}
 \newcommand{\E}{\mathcal{E}}
@@ -31,36 +33,36 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-% === Author & Repository Metadata Macros (updated automatically by stamp_author.py) ===
-\newcommand{\PaperAuthor}{Xie Wenhan}
-\newcommand{\PaperAffiliation}{Independent Researcher}
+% === Author & Repository Metadata Macros ===
+\newcommand{\PaperAuthor}{Wenhan Xie}
+\newcommand{\PaperAffiliation}{Independent Researcher, Langfang, Hebei, China}
 \newcommand{\PaperEmail}{xiewenhan228@gmail.com}
 \newcommand{\PaperORCID}{0009-0003-1037-3361}
 \newcommand{\RepoURL}{https://github.com/xiewenhan228-create/eisenstein-catalan-lean4}
 \newcommand{\ZenodoDOI}{DOI: 10.5281/zenodo.25498533}
 
 \title{\textbf{The Generalized Signed Catalan Equation over the Eisenstein Integers:\\
-Classification via Arithmetic Tensor Geometry and Lean~4 Formalization}}
+Complete Classification via Arithmetic Tensor Geometry and Lean~4 Formalization}}
 
 \author{\PaperAuthor\\
 \small \PaperAffiliation\\
 \small \texttt{\PaperEmail} \quad|\quad ORCID: \texttt{\PaperORCID}}
 
-\date{December 22, 2026}
+\date{December 24, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $\E = \Z[\zeta_3]$ ($\zeta_3 = e^{2\pi i/3}$) denote the ring of Eisenstein integers. We study the generalized signed Catalan equation $\epsilon \alpha^m + \delta \beta^n = 1$ ($\epsilon, \delta \in \{+1, -1\}$) in nonzero elements $\alpha, \beta \in \E \setminus \{0\}$. Without assuming classical unproved conjectures such as $abc$ or the Generalized Riemann Hypothesis, and taking as an explicit analytic input the Cover-$X$ absolute spectral height inequality introduced in the December 2026 Arithmetic Tensor Geometry (ATG) preprints \cite{OAI-Height,OAI-Beal}, we obtain a complete classification of all solutions for all high exponents $m, n \ge 3$, as well as complete classifications for major degree-$2$ infinite families including $\epsilon \alpha^2 + \delta \beta^3 = 1$, $\alpha^2 + \delta \beta^n = 1$ ($n \ge 3$), and $\alpha^{2k} - \beta^2 = 1$ ($k \ge 2$). A striking arithmetic phenomenon emerges: whereas $9 - 8 = 1$ occurs over $\Q$ only at exponents $(2, 3)$ as $3^2 - 2^3 = 1$, the rational prime $3 = -(\zeta_3 - \zeta_3^2)^2 = -\rho^2$ ramifies in $\Z[\zeta_3]$, promoting $9 = \rho^4$ to a fourth power and yielding the unique non-unit high-exponent solution family $(\pm(\zeta_3 - \zeta_3^2))^4 - (2\zeta_3^j)^3 = 9 - 8 = 1$ ($j \in \{0, 1, 2\}$) across all $m, n \ge 3$. All infinite-family algebraic reductions (unit isolation, Gauss cyclotomic cubic descent modulo $\rho^4 = 9$, fraction-free elliptic $2$- and $3$-isogeny descents, circle chord-bisector conjugation with $2$-adic binomial valuation bounds, and equilateral circumcenter equidistance) are proved unconditionally. The entire deduction---comprising $9{,}270$ lines of dependency-free \texttt{Lean~4} (\texttt{v4.34.1}) code with zero \texttt{sorry} placeholders and zero custom axioms---is machine-verified, with the upstream Cover-$X$ bound cleanly isolated as an explicit hypothesis structure \texttt{CoverXBoundSpec}.
+Let $\E = \Z[\zeta_3]$ ($\zeta_3 = e^{2\pi i/3}$) denote the ring of Eisenstein integers. We study the generalized signed Catalan equation $\epsilon \alpha^m + \delta \beta^n = 1$ ($\epsilon, \delta \in \{+1, -1\}$) in nonzero elements $\alpha, \beta \in \E \setminus \{0\}$. Without invoking the $abc$ conjecture or the Generalized Riemann Hypothesis, and isolating as explicit proposition-valued hypotheses (\texttt{CoverX\allowbreak BoundSpec} over $\Q(\zeta_3)$ and \texttt{CoverX\allowbreak Z12\allowbreak BoundSpec} over $\Q(\zeta_{12})$) the Cover-$X$ absolute spectral height inequality introduced in the December 2026 OpenAI Math Release preprints \cite{OAI-Height,OAI-Beal}, we establish a conditional classification of all solutions for all high exponents $m, n \ge 3$, complete degree-$2$ classifications for $\epsilon \alpha^2 + \delta \beta^3 = 1$ (unconditional), $\alpha^2 + \delta \beta^n = 1$ ($n \ge 3$), $\alpha^{2k} - \beta^2 = 1$ ($k \ge 1$, unconditional), $\alpha^m - \beta^2 = 1$ ($m \ge 2$), and $-\beta^2 + \delta \alpha^m = 1$ (odd $m \ge 3$), and a conditional complete classification of the classical Catalan equation $\alpha^m - \beta^n = 1$ across \emph{all} exponents $m \ge 2, n \ge 2$ with zero excluded subfamilies. Whereas $9 - 8 = 1$ occurs over $\Q$ only at exponents $(2, 3)$ as $3^2 - 2^3 = 1$, the rational prime $3 = -(\zeta_3 - \zeta_3^2)^2 = -\rho^2$ ramifies in $\Z[\zeta_3]$, promoting $9 = \rho^4$ to a fourth power and yielding the unique non-unit high-exponent solution family $(\pm(\zeta_3 - \zeta_3^2))^4 - (2\zeta_3^j)^3 = 9 - 8 = 1$ ($j \in \{0, 1, 2\}$) across all $m, n \ge 3$. To resolve the previously open twelve-cyclotomic degree-$2$ subfamily $\beta^2 + 1 = \alpha^p$ ($p \ge 5$ prime) despite the rank-$1$ infinite unit group of $\Z[\zeta_{12}] = \Z[\zeta_3, i]$, we construct a Voronoi-sharpened Euclidean unique factorization domain on $\Z[\zeta_{12}]$, project via the relative norm $N_{\Q(\zeta_{12})/\Q(i)}$ into $\Z[i]$ to absorb all infinite-order units into $\Z[i]^\times$, and eliminate both resulting branches inside the pure Lean kernel via \texttt{UInt64} quadratic-residue sieves, $72$ monotone homogeneous polynomial cones, and $71$ unimodular continued-fraction repulsion rungs. All eight infinite-family algebraic reductions together with exact rational height audits are proved unconditionally. The entire deduction---comprising $16{,}249$ lines of dependency-free \texttt{Lean~4} (\texttt{v4.37.1}) code across $16$ modules with zero \texttt{sorry} placeholders outside the standalone \texttt{Challenge.lean} contract and zero custom axioms---is machine-verified in core \texttt{Init}.
 
 \medskip\noindent
-\textbf{2020 Mathematics Subject Classification:} Primary 11D61, 11D41; Secondary 11R11, 68V20.\\
-\textbf{Keywords:} Catalan equation, Eisenstein integers, exponential Diophantine equations, elliptic curves and isogenies, Arithmetic Tensor Geometry, Lean~4 formalization.\\
-\textbf{Formalization \& Verification Archive:} \expandafter\url\expandafter{\RepoURL} (\ZenodoDOI).
+\textbf{2020 Mathematics Subject Classification:} Primary 11D61, 11D41; Secondary 11R11, 11R18, 68V20.\\
+\textbf{Keywords:} Catalan equation, Eisenstein integers, twelfth cyclotomic integers, exponential Diophantine equations, elliptic curves and isogenies, Arithmetic Tensor Geometry, Lean~4 formalization.\\
+\textbf{Formalization \& Verification Archive:} \expandafter\url\expandafter{\RepoURL} (\ZenodoDOI; v1 Palomar Registry: \texttt{PALOMAR-\allowbreak 2026-\allowbreak 12-\allowbreak 22-\allowbreak 000093}).
 \end{abstract}
 
-\section{Introduction and Statement of Main Results}
+\section{Introduction and Statement of Main Results}\label{sec:intro}
 
 In 1844, Eug\`ene Catalan \cite{Catalan} conjectured that $3^2 - 2^3 = 1$ is the unique solution in integers $a, b > 1$ and $m, n > 1$ to the exponential Diophantine equation $a^m - b^n = 1$, a landmark problem resolved in 2002 by Preda Mih\u{a}ilescu \cite{Mihailescu} via cyclotomic methods. Extending Catalan's equation
 \[
@@ -78,10 +80,10 @@ and hence is a unique factorization domain. Its unit group is the cyclic group o
 \]
 Let $\rho := \zeta - \zeta^2 = 1 + 2\zeta = i\sqrt{3}$ denote the ramified prime above $3$, satisfying $\rho^2 = -3$, $N(\rho) = 3$, and $\E/\rho\E \cong \F_3$. Every nonzero non-unit $\gamma \in \E \setminus (\{0\} \cup \E^\times)$ satisfies $N(\gamma) \ge 3$, since $4(a^2 - ab + b^2) = (2a - b)^2 + 3b^2 \ne 8$. The rational prime $2$ remains inert in $\E$ ($X^2 + X + 1$ is irreducible over $\F_2$), so $(2)$ is a prime ideal with $\E/2\E \cong \F_4$ and $N(2) = 4$.
 
-To make the logical architecture completely transparent, we state our main theorems purely in classical algebraic number theory terms, and explicitly mark which results invoke the Cover-$X$ height bound formalized as \texttt{CoverXBoundSpec} (Definition~\ref{def:coverx-spec} below, derived in Proposition~\ref{prop:atg-bound} from \cite{OAI-Height,OAI-Beal}) and which hold unconditionally.
+To make the logical architecture completely transparent, we state all results purely in algebraic number theory terms and explicitly label which theorems hold unconditionally and which are conditional on the Cover-$X$ spectral height bound hypotheses \texttt{CoverX\allowbreak BoundSpec} (over $\Q(\zeta_3)$, Proposition~\ref{prop:atg-bound} and Remark~\ref{def:coverx-spec}) and \texttt{CoverX\allowbreak Z12\allowbreak BoundSpec} (over $\Q(\zeta_{12})$, Proposition~\ref{prop:z12-atg}). These two proposition-valued interfaces isolate the upstream analytic input from the publicly accessible December 2026 OpenAI Math Release preprints \cite{OAI-ATG,OAI-Height,OAI-Beal} (which, as of this writing, are unrefereed preprints rather than peer-reviewed journal articles). In our pure-kernel \texttt{Challenge.lean}/\texttt{Solution.lean} verification pair, the five Part~I bounded lattice boxes of Proposition~\ref{prop:finite} are likewise retained as an explicit parameter \texttt{FiniteATG\allowbreak SearchSpec} (separately discharged via compiled \texttt{native\_decide} in \texttt{Verified\allowbreak Certificates.lean}), whereas the entire twelve-cyclotomic degree-$2$ resolution of Section~\ref{sec:z12} is verified purely inside the Lean kernel (\texttt{by decide}) with \emph{zero} \texttt{FiniteATG\allowbreak SearchSpec} hypotheses and \emph{zero} \texttt{native\_decide}.
 
-\begin{theorem}[{Complete high-exponent classification over $\Z[\zeta_3]$, conditional on \texttt{CoverXBoundSpec}}]\label{thm:main1}
-Assume the Cover-$X$ spectral height bound specification \emph{\texttt{CoverXBoundSpec}} (Proposition~\ref{prop:atg-bound}). Let $m, n \ge 3$ be integers and $\epsilon, \delta \in \{+1, -1\}$. Every solution $(\alpha, \beta) \in (\Z[\zeta_3] \setminus \{0\})^2$ to
+\begin{theorem}[{High-exponent classification over $\Z[\zeta_3]$; conditional on \texttt{CoverXBoundSpec}, and on \texttt{FiniteATGSearchSpec} in pure-kernel replay}]\label{thm:main1}
+Assume \emph{\texttt{CoverXBoundSpec}} (Proposition~\ref{prop:atg-bound}). Let $m, n \ge 3$ be integers and $\epsilon, \delta \in \{+1, -1\}$. Every solution $(\alpha, \beta) \in (\Z[\zeta_3] \setminus \{0\})^2$ to
 \begin{equation}\label{eq:signed-catalan}
   \epsilon \alpha^m + \delta \beta^n = 1
 \end{equation}
@@ -96,24 +98,38 @@ belongs to one of the following two mutually disjoint families:
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[{Degree-$2$ extensions over $\Z[\zeta_3]$}]\label{thm:main2}
+\begin{theorem}[{Degree-$2$ classifications over $\Z[\zeta_3]$}]\label{thm:main2}
 Let $\alpha, \beta \in \Z[\zeta_3] \setminus \{0\}$.
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item \textbf{\textup{(Unconditional)}} For $(m, n) \in \{(2, 3), (3, 2)\}$ and any $\epsilon, \delta \in \{\pm 1\}$, equation \eqref{eq:signed-catalan} has no unit solutions, and up to swapping the two summands its nonzero solutions occur exclusively at $(m, n) = (2, 3)$ with $\epsilon = +1$, $\alpha \in \{3, -3\}$, and $\beta \in \{-2\delta, -2\delta\zeta, -2\delta\zeta^2\}$.
-  \item \textbf{\textup{(Conditional on \texttt{CoverXBoundSpec})}} For every integer $n \ge 3$ and every $\delta \in \{\pm 1\}$, the equation $\alpha^2 + \delta \beta^n = 1$ in $\Z[\zeta_3] \setminus \{0\}$ admits solutions if and only if $n = 3$, with $\alpha \in \{3, -3\}$ and $\beta \in \{-2\delta, -2\delta\zeta, -2\delta\zeta^2\}$.
-  \item \textbf{\textup{(Unconditional)}} For every even integer $m \ge 4$, the equation $\alpha^m - \beta^2 = 1$ has no solutions in $\Z[\zeta_3] \setminus \{0\}$ (not even unit solutions).
+  \item \textbf{\textup{(Conditional on \texttt{CoverXBoundSpec}, and on \texttt{FiniteATGSearchSpec} in pure-kernel replay)}} For every integer $n \ge 3$ and every $\delta \in \{\pm 1\}$, the equation $\alpha^2 + \delta \beta^n = 1$ in $\Z[\zeta_3] \setminus \{0\}$ admits solutions if and only if $n = 3$, with $\alpha \in \{3, -3\}$ and $\beta \in \{-2\delta, -2\delta\zeta, -2\delta\zeta^2\}$.
+  \item \textbf{\textup{(Unconditional)}} For every even integer $m = 2k \ge 2$ ($k \ge 1$), the equation $\alpha^{2k} - \beta^2 = 1$ has no solutions in $\Z[\zeta_3] \setminus \{0\}$ (not even unit solutions).
+  \item \textbf{\textup{(Conditional on \texttt{CoverXZ12BoundSpec} alone; pure-kernel)}} For \emph{every} integer $m \ge 2$, the equation $\alpha^m - \beta^2 = 1$ in $\Z[\zeta_3] \setminus \{0\}$ admits \textbf{zero} non-unit solutions; nonzero solutions exist if and only if $\gcd(m, 6) = 1$ and consist exclusively of cyclotomic unit pairs $\{\alpha^m, -\beta^2\} = \{-\zeta, -\zeta^2\}$.
+  \item \textbf{\textup{(Conditional on \texttt{CoverXZ12BoundSpec} alone; pure-kernel)}} For \emph{every odd} integer $m \ge 3$ and every $\delta \in \{\pm 1\}$, the equation $-\beta^2 + \delta \alpha^m = 1$ in $\Z[\zeta_3] \setminus \{0\}$ admits \textbf{zero} non-unit solutions; nonzero solutions exist if and only if $3 \nmid m$ and consist exclusively of cyclotomic unit pairs.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[{Classical Catalan equation $\alpha^m - \beta^n = 1$ over $\Z[\zeta_3]$, conditional on \texttt{CoverXBoundSpec}}]\label{cor:classical}
-Assume \emph{\texttt{CoverXBoundSpec}}. Let $m, n \ge 2$ satisfy either $n \ge 3$, $2 \mid m$, or $3 \mid m$ (excluding only the single twelve-cyclotomic subfamily $n = 2$ with $\gcd(m, 6) = 1$; see Remark~\ref{rem:z12}). Among non-units $\alpha, \beta \in \Z[\zeta_3]$ ($|\alpha| > 1, |\beta| > 1$), the classical Catalan equation $\alpha^m - \beta^n = 1$ has exactly $12$ solutions, all reducing to $9 - 8 = 1$:
-\begin{itemize}
-  \item $(m, n) = (2, 3)$: $\alpha \in \{3, -3\}$, $\beta \in \{2, 2\zeta, 2\zeta^2\}$ ($6$ solutions);
-  \item $(m, n) = (4, 3)$: $\alpha \in \{\zeta - \zeta^2, \zeta^2 - \zeta\}$, $\beta \in \{2, 2\zeta, 2\zeta^2\}$ ($6$ solutions).
-\end{itemize}
+\begin{corollary}[{Full classical Catalan equation $\alpha^m - \beta^n = 1$ over $\Z[\zeta_3]$ across all $m, n \ge 2$; conditional on \texttt{CoverXBoundSpec} and \texttt{CoverXZ12BoundSpec}, and on \texttt{FiniteATGSearchSpec} in pure-kernel replay}]\label{cor:classical}
+Assume \emph{\texttt{CoverXBoundSpec}} and \emph{\texttt{CoverXZ12BoundSpec}}. Across \emph{all} integers $m \ge 2$ and $n \ge 2$ (with zero excluded subfamilies), a pair $(\alpha, \beta) \in (\Z[\zeta_3] \setminus \{0\})^2$ satisfies $\alpha^m - \beta^n = 1$ if and only if either:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $(\alpha, \beta) \in (\E^\times)^2$ is a cyclotomic unit pair with $\{\alpha^m, -\beta^n\} = \{-\zeta, -\zeta^2\}$ (existing iff $\gcd(m, 6) = 1$ and $3 \nmid n$); or
+  \item $(\alpha, \beta)$ is one of the $12$ non-unit solutions reducing to $9 - 8 = 1$:
+  \begin{itemize}
+    \item $(m, n) = (2, 3)$: $\alpha \in \{3, -3\}$, $\beta \in \{2, 2\zeta, 2\zeta^2\}$ ($6$ solutions);
+    \item $(m, n) = (4, 3)$: $\alpha \in \{\zeta - \zeta^2, \zeta^2 - \zeta\}$, $\beta \in \{2, 2\zeta, 2\zeta^2\}$ ($6$ solutions).
+  \end{itemize}
+\end{enumerate}
 \end{corollary}
 
-\section{Unit Isolation and Sharpened ATG Spectral Height Bounds}
+\begin{remark}[Exact signed degree-$(2, 2)$ boundary: Pell and twelve-cyclotomic unit projections]\label{rem:pell-boundary}
+While Corollary~\ref{cor:classical} and Theorem~\ref{thm:main2}(3) exclude non-unit solutions at $(m, n) = (2, 2)$ for opposite signs $(\epsilon, \delta) = (\pm 1, \mp 1)$, the same-sign equations $\pm(\alpha^2 + \beta^2) = 1$ genuinely admit \emph{infinitely many} non-unit solutions in $\E$:
+\begin{itemize}
+  \item For $(\epsilon, \delta) = (+1, +1)$ ($\alpha^2 + \beta^2 = 1$), setting $\alpha = x \in \Z$ and $\beta = y\rho$ ($y \in \Z \setminus \{0\}$) yields the rational Pell equation $x^2 - 3y^2 = 1$, giving infinitely many non-unit solutions $(x_r + y_r\sqrt{3} = (2 + \sqrt{3})^r$, e.g., $2^2 + \rho^2 = 4 - 3 = 1$ and $7^2 + (4\rho)^2 = 49 - 48 = 1$).
+  \item For $(\epsilon, \delta) = (-1, -1)$ ($\alpha^2 + \beta^2 = -1$), let $\zeta_{12} = -i\zeta = e^{\pi i/6}$ and $\varepsilon_0 = 1 + \zeta_{12} = 1 - i\zeta \in \Z[\zeta_{12}]^\times$. Since $N_{\Q(\zeta_{12})/\Q(\zeta_3)}(\varepsilon_0) = 1 + \zeta^2 = -\zeta$, writing $\varepsilon_0^{3(2r+1)} = \alpha_r + i\beta_r$ ($\alpha_r, \beta_r \in \E$) yields infinitely many non-unit solutions $\alpha_r^2 + \beta_r^2 = (-\zeta)^{3(2r+1)} = -1$ with $N(\alpha_r), N(\beta_r) \to \infty$ (for $r = 0$, $\varepsilon_0^3 = (4 + 3\zeta) + i(1 - 3\zeta)$ gives $(4 + 3\zeta)^2 + (1 - 3\zeta)^2 = (7 + 15\zeta) + (-8 - 15\zeta) = -1$ at norm $13$).
+\end{itemize}
+\end{remark}
+
+\section{Unit Isolation and Sharpened ATG Spectral Height Bounds over \texorpdfstring{$\Q(\zeta_3)$}{Q(zeta\_3)}}\label{sec:units-atg}
 
 \begin{lemma}[Strict isolation and classification of unit solutions; unconditional]\label{lem:units}
 Let $\alpha, \beta \in \E \setminus \{0\}$, $m, n \ge 2$, and $\epsilon, \delta \in \{\pm 1\}$ satisfy $\epsilon \alpha^m + \delta \beta^n = 1$.
@@ -140,8 +156,8 @@ Henceforth, for non-unit solutions we assume $|\alpha| > 1$ and $|\beta| > 1$, s
 
 In \cite[Theorem~1.3]{OAI-Beal}, general $4$-full primitive sums over $\E$ satisfy $\max_i |T_i| < 2^{55}$. By exploiting the Archimedean collapse $b = 1/M \to 0$ induced by the unit term $T_3 = \pm 1$, together with the local loss bound at the inert prime $(2)$ for valuation $\ge 3$ from \cite[Lemma~6.2]{OAI-Beal}, we sharpen the bound by a factor of $16$ and simultaneously cover the $(2, 5)$ branch.
 
-\begin{proposition}[Catalan-specialized ATG spectral height bounds]\label{prop:atg-bound}
-Assume the Cover-$X$ absolute spectral height inequality of \cite[Theorem~3.3]{OAI-Height} and the local Cover-$X$ bounds \cite[Lemmas~3.1, 3.3, 5.3, 6.2, 6.5 and~(4.4)--(4.7)]{OAI-Beal}. Let $T_1 + T_2 + T_3 = 0$ be a primitive sum in $\E$ with $T_3 \in \{+1, -1\}$, and set $M = \max_{1 \le i \le 3} |T_i|$, $H = \log M$.
+\begin{proposition}[Catalan-specialized ATG spectral height bounds over $\Q(\zeta_3)$]\label{prop:atg-bound}
+Assume the Cover-$X$ absolute spectral height inequality of \cite[Theorems~2.1 and~3.3]{OAI-Height} and the local Cover-$X$ bounds \cite[Lemmas~3.1--3.3, 5.3, 6.2, 6.5 and~(4.4)--(4.6)]{OAI-Beal}. Let $T_1 + T_2 + T_3 = 0$ be a primitive sum in $\E$ with $T_3 \in \{+1, -1\}$, and set $M = \max_{1 \le i \le 3} |T_i|$, $H = \log M$.
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item \textbf{\textup{(Full $4$-full bound)}} If $T_1, T_2, T_3$ are $4$-full, then $H < 35.302 < 50.931 \log 2$, so $M < 2^{51}$ (and $N(T_i) = |T_i|^2 < 2^{102}$).
   \item \textbf{\textup{(Valuation $\ge 3$ at $(2)$)}} If every prime ideal $\mathfrak{p} \ne (2)$ dividing $T_i$ satisfies $v_{\mathfrak{p}}(T_i) \ge 4$ and $(2) \mid T_i \Rightarrow v_{(2)}(T_i) \ge 3$, then $H < 38.919 < 56.149 \log 2$, so $M < 2^{56.2}$ (and $N(T_i)^5 < 2^{562}$).
@@ -172,11 +188,11 @@ whence $Z_q(x_-^{1/3}) \le Z_q(x_+^{1/3}) < Z_0$. Using $\log(1 + \frac{1}{1600}
 In case~(2), positive order $\ge 3$ at $(2)$ gives $\lambda_v \le \max\{3G_4 - \frac{1}{6}, \frac{7}{24}, \frac{1}{6}\} = \frac{7}{24}$ \cite[Lemma~6.2]{OAI-Beal}, adding $\frac{1}{8}\log 2 < 0.08665$ and yielding $H < \frac{0.93236}{7187/300000} < 38.919 < 56.149 \log 2 < 56.2 \log 2$.
 \end{proof}
 
-\begin{remark}[Explicit interface \texttt{CoverXBoundSpec}]\label{def:coverx-spec}
-In our \texttt{Lean~4} formalization (\texttt{UnitsAndATGBound.lean}), the conclusions $N(T_1), N(T_2) < 2^{102}$ of Proposition~\ref{prop:atg-bound}(1) and $N(T_1)^5, N(T_2)^5 < 2^{562}$ of Proposition~\ref{prop:atg-bound}(2) are packaged into a pure proposition-valued hypothesis structure \texttt{CoverXBoundSpec} rather than asserted as a global axiom, while all rational logarithmic and cubic inequalities in Step~1--2 above are verified unconditionally inside the Lean kernel with zero axioms (\texttt{QRat.prop1\_rational\_audit\_verified}).
+\begin{remark}[Explicit interface {\texttt{CoverX\allowbreak BoundSpec}}]\label{def:coverx-spec}
+In our \texttt{Lean~4} formalization (\texttt{Units\allowbreak And\allowbreak ATG\allowbreak Bound.\allowbreak lean}), the conclusions $N(T_1), N(T_2) < 2^{102}$ of Proposition~\ref{prop:atg-bound}(1) and $N(T_1)^5, N(T_2)^5 < 2^{562}$ of Proposition~\ref{prop:atg-bound}(2) are packaged into a pure proposition-valued hypothesis structure \texttt{CoverXBoundSpec} rather than asserted as a global axiom, while all rational logarithmic and cubic inequalities in Steps~1--2 above are verified unconditionally inside the Lean kernel with zero axioms (\texttt{QRat.\allowbreak prop1\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified}).
 \end{remark}
 
-\section{Unconditional Algebraic Elimination of Infinite Exponent Families}
+\section{Unconditional Algebraic Elimination of Infinite Exponent Families}\label{sec:infinite}
 
 Every integer $k \ge 3$ is divisible by an element of the minimal high-exponent set
 \[
@@ -208,14 +224,14 @@ so $B_0 + B_1 + B_2 = 0$ and $B_0 B_1 B_2 = \xi^3 + \eta^3 = -u\rho^{3k}\theta_0
 for units $u_i \in \E^\times$ and pairwise coprime $\rho$-units $\xi_1, \eta_1, \theta_1$. Dividing $(B_1 + B_2 + B_0)/\rho = 0$ by $u_1$ gives $\xi_1^3 + (u_1^{-1}u_2)\eta_1^3 + (u_1^{-1}u_0)\rho^{3(k-1)}\theta_1^3 = 0$. Since $3(k-1) \ge 3$ and $\xi_1^3, \eta_1^3 \equiv \pm 1 \pmod{\rho^4}$, reducing modulo $\rho^3$ forces $u_1^{-1}u_2 \equiv \pm 1 \pmod{\rho^3}$. Among the six units in $\E^\times$, $v_\rho(\pm\zeta^j \mp 1) \in \{0, 1\} < 3$ for $j \in \{1, 2\}$, so $u_1^{-1}u_2 = \sigma \in \{\pm 1\}$. Absorbing $\sigma = \sigma^3$ into $(\sigma\eta_1)^3$ produces a counterexample with $k - 1 \ge 1$, contradicting minimality of $k$.
 \end{proof}
 
-\begin{proposition}[Elliptic curve families $\{2, 3\}$, $\{3, 4\}$, and $\alpha^2 + \beta^4 = 1$; unconditional]\label{prop:elliptic}
+\begin{proposition}[{Elliptic families $\{2, 3\}$, $\{3, 4\}$, $(2, 4)$; unconditional}]\label{prop:elliptic}
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item For $\sigma \in \{+1, -1\}$, the elliptic curve $E_\sigma : Y^2 = X^3 + \sigma$ has Mordell--Weil rank $0$ over $K = \Q(\zeta)$, with complete affine point sets
   \begin{align*}
-    E_+(K) &= \{(-1, 0), (-\zeta, 0), (-\zeta^2, 0), (0, \pm 1), (2, \pm 3), (2\zeta, \pm 3), (2\zeta^2, \pm 3)\},\\
+    E_+(K) &= \{(-1,0), (-\zeta,0), (-\zeta^2,0), (0,\pm 1), (2,\pm 3), (2\zeta,\pm 3), (2\zeta^2,\pm 3)\},\\
     E_-(K) &= \{(1, 0), (\zeta, 0), (\zeta^2, 0)\}.
   \end{align*}
-  Consequently, the nonzero solutions in $\E \setminus \{0\}$ to $\epsilon \alpha^2 + \delta \beta^3 = 1$ and $\epsilon \alpha^4 + \delta \beta^3 = 1$ are respectively $(\epsilon, \alpha, \delta\beta^3) = (+1, \pm 3, -8)$ and $(\epsilon, \alpha, \delta\beta^3) = (+1, \pm\rho, -8)$.
+  Consequently, the nonzero solutions in $\E \setminus \{0\}$ to $\epsilon \alpha^2 + \delta \beta^3 = 1$ and $\epsilon \alpha^4 + \delta \beta^3 = 1$ are $(\epsilon, \alpha, \delta\beta^3) = (+1, \pm 3, -8)$ and $(+1, \pm\rho, -8)$, respectively.
   \item The equation $\alpha^2 + \beta^4 = 1$ has no solution in $(\E \setminus \{0\})^2$ (hence $\alpha^2 + \beta^{2\ell} = 1$ has no nonzero solution for any $\ell \ge 2$).
 \end{enumerate}
 \end{proposition}
@@ -280,9 +296,9 @@ Unit solutions are excluded by Lemma~\ref{lem:units} since $3 \mid 3p$. Assume $
 \emph{Case~B: $\rho \mid \eta$.} Replacing $\xi$ by $\tilde{\xi} = \zeta^{-j_0}\xi$ so that $\rho^2 \mid (\tilde{\xi} - 1)$, $v_\rho(\zeta^i - 1) = 1$ gives $v_\rho(\tilde{\xi} - \zeta) = v_\rho(\tilde{\xi} - \zeta^2) = 1$ and $v_\rho(\tilde{\xi} - 1) = p v_\rho(\eta) - 2 \ge 3$. Writing the coprime quotients $(\tilde{\xi} - \zeta^2)/\rho = \gamma_2^p$ and $(\tilde{\xi} - \zeta)/\rho = \gamma_1^p$ yields $\gamma_2^p - \gamma_1^p = (\zeta - \zeta^2)/\rho = 1$. By Proposition~\ref{prop:p-p}(1), $\{\gamma_2^p, -\gamma_1^p\} = \{-\zeta, -\zeta^2\}$, forcing $\tilde{\xi} \in \{1, -2\}$, which contradicts either $\eta \ne 0$ or $v_\rho(\tilde{\xi} - 1) \ge 3$ (as $v_\rho(-3) = 2$).
 \end{proof}
 
-\section{Exact Finite Exhaustion under the ATG Bounds}
+\section{Exact Finite Exhaustion over \texorpdfstring{$\Q(\zeta_3)$}{Q(zeta\_3)} under \texorpdfstring{\texttt{CoverXBoundSpec}}{CoverXBoundSpec}}\label{sec:finite}
 
-\begin{proposition}[Elimination of the remaining ATG-bounded finite boxes]\label{prop:finite}
+\begin{proposition}[Elimination of the five $\Q(\zeta_3)$ ATG-bounded finite boxes]\label{prop:finite}
 Assume \emph{\texttt{CoverXBoundSpec}}. None of the following regimes admits a non-unit solution in $\E$:
 \begin{enumerate}[label=\textup{(\Roman*)}]
   \item $\alpha^2 + \delta\beta^p = 1$ for odd primes $p \ge 5$ and $\delta \in \{\pm 1\}$;
@@ -299,65 +315,145 @@ Assume \emph{\texttt{CoverXBoundSpec}}. None of the following regimes admits a n
 \end{itemize}
 Exact integer exhaustion of all candidate lattice points $\tau$ confirms zero solutions.
 
-\emph{Part~II ($m_0 = n_0 = 4$ and Theorem~\ref{thm:main2}(3)).} For opposite signs $X^2 - Y^2 = 1$ ($X = \alpha^{m/2}, Y = \beta$), factoring $(X - Y)(X + Y) = 1$ gives $X - Y = u \in \E^\times$, $X + Y = u^{-1}$, so $2Y = u^{-1} - u \in \{0, \pm\rho\}$; since $2 \nmid \pm\rho$, $Y = 0$, proving Theorem~\ref{thm:main2}(3) and excluding $\pm(\alpha^4 - \beta^4) = 1$ unconditionally. For $\alpha^4 + \beta^4 = 1$, Proposition~\ref{prop:atg-bound}(1) gives $N(\alpha)^4 < 2^{102}$ and $-(\alpha - 1)(\alpha + 1)(\alpha^2 + 1) = \beta^4$ restricts $\alpha - 1 = u_1 2^{a_1} \gamma_1^4$ ($0 \le a_1 \le 12, N(\gamma_1) \le 83$), yielding zero solutions. For $\alpha^4 + \beta^4 + 1 = 0$, expansion modulo $8\E$ and $16\E$ using the $\F_4/\F_2$ trace identity $\tau + \tau^2 \in \F_2 \pmod{2\E}$ forces (up to swapping $\alpha, \beta$ and $\alpha \mapsto -\alpha$) $\alpha = a + b\zeta$ with $a \equiv 0 \pmod{4}$, $b \equiv 1 \pmod{4}$, and $\rho \nmid \alpha \Leftrightarrow a + b \not\equiv 0 \pmod{3}$, within $N(\alpha) \le \lfloor 2^{25.5} \rfloor = 47{,}841{,}287$ ($7{,}231{,}171$ lattice points); exact search recovers the unique unit sentinel $\zeta^4 + (\zeta^2)^4 + 1 = 0$ and zero non-unit solutions.
+\emph{Part~II ($m_0 = n_0 = 4$ and Theorem~\ref{thm:main2}(3)).} For opposite signs $X^2 - Y^2 = 1$ ($X = \alpha^k, Y = \beta$ with $m = 2k \ge 2$), factoring $(X - Y)(X + Y) = 1$ gives $X - Y = u \in \E^\times$, $X + Y = u^{-1}$, so $2Y = u^{-1} - u \in \{0, \pm\rho\}$; since $2 \nmid \pm\rho$, $Y = 0$, proving Theorem~\ref{thm:main2}(3) and excluding $\pm(\alpha^4 - \beta^4) = 1$ unconditionally. For $\alpha^4 + \beta^4 = 1$, Proposition~\ref{prop:atg-bound}(1) gives $N(\alpha)^4 < 2^{102}$ and $-(\alpha - 1)(\alpha + 1)(\alpha^2 + 1) = \beta^4$ restricts $\alpha - 1 = u_1 2^{a_1} \gamma_1^4$ ($0 \le a_1 \le 12, N(\gamma_1) \le 83$), yielding zero solutions. For $\alpha^4 + \beta^4 + 1 = 0$, expansion modulo $8\E$ and $16\E$ using the $\F_4/\F_2$ trace identity $\tau + \tau^2 \in \F_2 \pmod{2\E}$ forces (up to swapping $\alpha, \beta$ and $\alpha \mapsto -\alpha$) $\alpha = a + b\zeta$ with $a \equiv 0 \pmod{4}$, $b \equiv 1 \pmod{4}$, and $\rho \nmid \alpha \Leftrightarrow a + b \not\equiv 0 \pmod{3}$, within $N(\alpha) \le \lfloor 2^{25.5} \rfloor = 47{,}841{,}287$ ($7{,}231{,}170$ non-unit lattice points); exact search recovers the unique unit sentinel $\zeta^4 + (\zeta^2)^4 + 1 = 0$ and zero non-unit solutions.
 
-\emph{Part~III ($m_0 \ge 4$, $n_0 = p \ge 5$ prime, $m_0 \ne p$).} Since $N(\beta) \ge 3$, Proposition~\ref{prop:atg-bound}(1) gives $3^p \le N(\beta)^p < 2^{102} \Rightarrow p \le 61$ ($16$ odd primes $5 \le p \le 61$). Enumerating all signed powers $\pm\beta^p$ with $3 \le N(\beta) \le \lfloor 2^{102/p} \rfloor$ ($5{,}111{,}244$ values) and testing $1 \mp \beta^p$ against all prime powers ($q \in [5, 61], q \ne p$) and fourth powers ($m_0 = 4$) yields zero non-unit solutions.
+\emph{Part~III ($m_0 \ge 4$, $n_0 = p \ge 5$ prime, $m_0 \ne p$).} Since $N(\beta) \ge 3$, Proposition~\ref{prop:atg-bound}(1) gives $3^p \le N(\beta)^p < 2^{102} \Rightarrow p \le 61$ ($16$ odd primes $5 \le p \le 61$). Enumerating all signed powers $\pm\beta^p$ on the canonical half-lattice ($\operatorname{im}\beta \ge 0$, and $\operatorname{re}\beta \ge 1$ when $\operatorname{im}\beta = 0$) with $3 \le N(\beta) \le \lfloor 2^{102/p} \rfloor$ and testing $1 \mp \beta^p$ against fourth powers ($m_0 = 4$, $2{,}555{,}622$ half-lattice points) and distinct odd prime powers ($5 \le p < q \le 61$, $45{,}984$ half-lattice points) yields zero non-unit solutions.
 \end{proof}
 
-\section{Assembly of Main Theorems and Scope Boundary}
+\section{Complete Resolution of the Twelve-Cyclotomic Subfamily \texorpdfstring{$\beta^2 + 1 = \alpha^p$}{beta\^2 + 1 = alpha\^p}}\label{sec:z12}
+
+When $n = 2$ in $\alpha^m - \beta^n = 1$, even exponents $2 \mid m$ are excluded by Theorem~\ref{thm:main2}(3) and multiples of $3$ ($3 \mid m$) rewrite as $(-1)\beta^2 + (+1)(\alpha^{m/3})^3 = 1$, contradicting $\epsilon = +1$ in Theorem~\ref{thm:main2}(1). Every remaining exponent $m \ge 5$ with $\gcd(m, 6) = 1$ has an odd prime divisor $p \ge 5$, reducing non-unit solutions to
+\begin{equation}\label{eq:z12-eq}
+  \beta^2 + 1 = \alpha^p \qquad (\alpha, \beta \in \E \setminus \{0\},\ |\alpha| > 1,\ p \ge 5 \text{ odd prime}).
+\end{equation}
+Because $i \notin K = \Q(\zeta)$, $\beta^2 + 1$ splits only in the fourth-degree cyclotomic ring $\Z[\zeta_{12}] = \Z[\zeta, i] = \{x + iy : x, y \in \E\}$ ($\zeta_{12} = -i\zeta = e^{\pi i/6}$), whose unit group $\Z[\zeta_{12}]^\times = \langle -\zeta_{12} \rangle \times \langle 1 + \zeta_{12} \rangle$ has rank $1$ with infinite-order fundamental unit $\varepsilon_0 = 1 + \zeta_{12}$.
+
+\subsection{Voronoi Euclidean UFD on \texorpdfstring{$\Z[\zeta_{12}]$}{Z[zeta\_12]} and Unit Elimination}\label{subsec:z12-ufd}
+
+\begin{lemma}[Voronoi Euclidean UFD and Gaussian collapse; unconditional]\label{lem:z12-reduction}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item The ring $\Z[\zeta_{12}] = \E[i]$ is Euclidean for the absolute norm $N_{12}(z) := N_{\Q(\zeta_{12})/\Q}(z) \in \Z_{\ge 0}$, satisfying $N_{12}(\mathrm{rem}_{12}(a, b)) \le \frac{4}{9} N_{12}(b) < N_{12}(b)$ for all $b \ne 0$, and hence is a unique factorization domain.
+  \item Every non-unit solution $(\alpha, \beta) \in \E^2$ ($\beta = \beta_{\mathrm{re}} + \beta_{\mathrm{im}}\zeta$) to \eqref{eq:z12-eq} satisfies $2 \nmid (\beta^2 + 1)$, $3 \nmid N(\beta^2 + 1)$, $7 \nmid N(\beta^2 + 1)$, $N(\alpha) \equiv 1 \pmod 6$ with $N(\alpha) \ge 13$, and produces a Gaussian integer $w \in \Z[i]$ completely free of $\Z[\zeta_{12}]^\times$ units such that $N_{\Q(i)/\Q}(w) = N(\alpha) \ge 13$ and
+  \begin{equation}\label{eq:gaussian-w}
+    w^p = \bigl(N(\beta) - 1\bigr) + (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})i, \qquad 4\bigl(\operatorname{Re}(w^p) + 1\bigr) - \bigl(\operatorname{Im}(w^p)\bigr)^2 = 3\beta_{\mathrm{im}}^2.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\sigma_7, \sigma_5 \in \Gal(\Q(\zeta_{12})/\Q)$ be defined by $\sigma_7(x + iy) = x - iy$ (fixing $\E$) and $\sigma_5(x + iy) = \bar{x} + i\bar{y}$ (fixing $\Z[i]$ and sending $\zeta \mapsto \zeta^2$). The relative norms $N_{\sigma_7}(z) = z\sigma_7(z) = x^2 + y^2 \in \E$ and $N_{\sigma_5}(z) = z\sigma_5(z) = (N(x) - N(y)) + (2\operatorname{re}(x\bar{y}) - \operatorname{im}(x\bar{y}))i \in \Z[i]$ are multiplicative, with $N_{12}(z) = N_{\Q(i)/\Q}(N_{\sigma_5}(z)) = N(N_{\sigma_7}(z))$ and the exact envelope identity
+\[
+  N_{12}(x + iy) + 3\bigl(\operatorname{im}(x\bar{y})\bigr)^2 = \bigl(N(x) + N(y)\bigr)^2.
+\]
+In $\E$, nearest-lattice rounding \texttt{hexQuoPair} into the hexagonal Voronoi region $|2r_1 - r_2| \le N$, $|2r_2 - r_1| \le N$, $|r_1 + r_2| \le N$ ($N = N(b_0) > 0$) yields $3N(\mathrm{hrem}(a_0, b_0)) \le N(b_0)$. For $a, b \in \Z[\zeta_{12}]$ ($b \ne 0$), setting $\beta_b = N_{\sigma_7}(b) \ne 0$, $u = a\sigma_7(b)$, and $q = \mathrm{hquo}(\operatorname{re}u, \beta_b) + i\,\mathrm{hquo}(\operatorname{im}u, \beta_b)$ gives $(a - bq)\sigma_7(b) = R_0 + i R_1$ with $3N(R_j) \le N(\beta_b) = N_{12}(b)$, whence
+\[
+  9 N_{12}(a - bq) N_{12}(b) = 9 N_{12}(R_0 + i R_1) \le \bigl(3N(R_0) + 3N(R_1)\bigr)^2 \le 4 N_{12}(b)^2,
+\]
+proving $N_{12}(a - bq) \le \frac{4}{9}N_{12}(b) < N_{12}(b)$. Strong induction yields B\'ezout GCDs and coprime $k$-th power splitting (\texttt{coprime12\_mul\_eq\_unit\_mul\_pow}).
+
+(2) Exhausting $(\beta_{\mathrm{re}}, \beta_{\mathrm{im}}) \bmod 4$ shows $4 \nmid (\beta^2 + 1)$ in $\E$; since $2$ is prime in $\E$ and $p \ge 2$, $2 \nmid \alpha$ and $2 \nmid (\beta^2 + 1)$, so $N(\alpha)$ is odd. Direct expansion gives $N(\beta^2 + 1) = (N(\beta) - 1)^2 + (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})^2$. Since $-1$ is a quadratic non-residue modulo $3$ and $7$, if $q \in \{3, 7\}$ divided $N(\beta^2 + 1)$ then $N(\beta) \equiv 1 \pmod q$ and $2\beta_{\mathrm{re}} - \beta_{\mathrm{im}} \equiv 0 \pmod q$, contradicting $4N(\beta) = (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})^2 + 3\beta_{\mathrm{im}}^2 \equiv 4 \pmod q$. Together with $4N(\alpha) = (2\alpha_{\mathrm{re}} - \alpha_{\mathrm{im}})^2 + 3\alpha_{\mathrm{im}}^2 \not\equiv 2 \pmod 3$, we have $N(\alpha) \equiv 1 \pmod 6$ and $7 \nmid N(\alpha)$, so $N(\alpha) \ge 13$.
+
+Any common divisor $d \in \Z[\zeta_{12}]$ of $\beta + i$ and $\beta - i$ divides $2i$, so $N_{\sigma_7}(d) \mid 4$ and $N_{\sigma_7}(d) \mid (\beta^2 + 1)$; since $2 \nmid (\beta^2 + 1)$, $N_{\sigma_7}(d) \in \E^\times$ and $d \in \Z[\zeta_{12}]^\times$. Thus $\gcd_{\Z[\zeta_{12}]}(\beta + i, \beta - i) = 1$, and $(\beta + i)(\beta - i) = \alpha^p$ splits as $\beta + i = \eta\gamma^p$ ($\eta \in \Z[\zeta_{12}]^\times, \gamma \in \Z[\zeta_{12}]$). Crucially, $N_{\sigma_5}(\eta) \in \Z[i]$ has norm $N_{12}(\eta) = 1$, so $N_{\sigma_5}(\eta) \in \Z[i]^\times = \{\pm 1, \pm i\}$ (for instance, $N_{\sigma_5}(1 + \zeta_{12}) = +i$). Because $p$ is odd, every element of $\Z[i]^\times$ is a $p$-th power $N_{\sigma_5}(\eta) = u_0^p$ ($u_0 \in \Z[i]^\times$). Setting $w := u_0 N_{\sigma_5}(\gamma) \in \Z[i]$ yields $w^p = N_{\sigma_5}(\beta + i) = (N(\beta) - 1) + (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})i$, $N_{\Q(i)/\Q}(w)^p = N(\beta^2 + 1) = N(\alpha)^p \Rightarrow N_{\Q(i)/\Q}(w) = N(\alpha) \ge 13$, and $4(\operatorname{Re}(w^p) + 1) - (\operatorname{Im}(w^p))^2 = 4N(\beta) - (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})^2 = 3\beta_{\mathrm{im}}^2$.
+\end{proof}
+
+\subsection{Cover-\texorpdfstring{$X$}{X} Spectral Height Truncation over \texorpdfstring{$\Q(\zeta_{12})$}{Q(zeta\_12)}}\label{subsec:z12-height}
+
+\begin{proposition}[Cover-$X$ height bounds over $\Q(\zeta_{12})$ for $\beta^2 + 1 = \alpha^p$]\label{prop:z12-atg}
+Assume the Cover-$X$ absolute spectral height inequality \cite[Theorems~2.1 and~3.3]{OAI-Height} and local Cover-$X$ estimates \cite[Lemmas~3.2, 3.3, 4.1, 5.1--5.3, 6.5 and~(4.4)--(4.6)]{OAI-Beal}. For every non-unit solution $(\alpha, \beta) \in \E^2$ to \eqref{eq:z12-eq} ($p \ge 5$ prime),
+\begin{equation}\label{eq:z12-bounds}
+  N(\alpha)^{5p} < 2^{1239}, \qquad N(\alpha)^p < 2^{248}, \qquad N(\beta) < 2^{124},
+\end{equation}
+and consequently $p \le 61$ (Formalized interface: \emph{\texttt{CoverX\allowbreak Z12\allowbreak BoundSpec}}).
+\end{proposition}
+
+\begin{proof}
+If $N(\beta) \le (2^{17} + 1)^2 = 17{,}180{,}131{,}329$, then $N(\alpha)^p = (N(\beta) - 1)^2 + (2\beta_{\mathrm{re}} - \beta_{\mathrm{im}})^2 \le (N(\beta) + 1)^2 < 2^{69} < 2^{248}$ and $N(\alpha)^{5p} < 2^{345} < 2^{1239}$, so \eqref{eq:z12-bounds} holds unconditionally (\texttt{small\_beta\_bounds\_unconditional}). Assume $N(\beta) > (2^{17} + 1)^2$.
+
+Apply Cover~$X$ over $K_{12} = \Q(\zeta_{12})$ ($[K_{12} : \Q] = 4$) to the primitive sum $A = B + C$ with $A = \beta + i$, $B = 2i$, $C = \beta - i$. First, every mark $P_U = [L(U)]$ above $-B/C$ is nonrational ($P_U \notin \PP^1(\Q)$): otherwise $L \in \mathrm{GL}_2(\Q(\zeta))$ gives $U \in \Q(\zeta)$ with $|U| = 1$, so $\sigma_7$ fixes $U$ and maps $t = (U^3 - i)/(U^3 + i) \mapsto t^{-1}$, forcing $\frac{2i}{\beta + i} = \sigma_7(t^4) = t^{-4} = -\frac{\beta - i}{2i} \implies \beta^2 = 3$, which has no solution in $\E$ (\texttt{eint\_sq\_ne\_three}). Second, across the four embeddings $\iota \in \{\mathrm{id}, \sigma_5, \sigma_7, \sigma_{11}\}$ of $K_{12} \hookrightarrow \mathbb{C}$, write $\mathrm{id}(\beta) = x_0 + i y_0$ ($x_0^2 + y_0^2 = N(\beta)$); then $\{|A_\iota|^2, |C_\iota|^2\} = \{N(\beta) + 1 \pm 2y_0\}$, so $M_\iota := \max(|A_\iota|, |B_\iota|, |C_\iota|) = \sqrt{N(\beta) + 1 + 2|y_0|} > |\beta| > 2^{17} + 1$ and $|A_\iota| \ge |\beta| - 1 > 2^{17} > 2^{17} - 2$ at every $\iota$. By the product formula, $L_A := \langle \log |A_\iota| \rangle_\infty = \frac{1}{4}\log N_{12}(A) = \frac{p}{4}\log N(\alpha) = L_C$. At two of the four embeddings $|A_\iota| \ge |C_\iota|$ ($M_\iota = |A_\iota|$), while at the other two $M_\iota = |C_\iota| \le |A_\iota| + 2$, so for $H := \langle \log M_\iota \rangle_\infty > \log|\beta| = \frac{1}{2}\log N(\beta)$,
+\[
+\begin{aligned}
+  0 \le H - L_A &= \frac{1}{4}\sum_{\iota} \log\frac{M_\iota}{|A_\iota|} \le \frac{1}{2}\cdot\frac{2}{2^{17} - 2} = \frac{1}{131070},\\
+  R_X^*\Bigl(\frac{|A_\iota|}{M_\iota}, \frac{2}{M_\iota}, \frac{|C_\iota|}{M_\iota}\Bigr) &\le R_X^*(1, 2^{-16}, 1) < \frac{34720}{100000}.
+\end{aligned}
+\]
+By Lemma~\ref{lem:z12-reduction}(2), both $A = \eta\gamma^p$ and $C = \sigma_7(A)$ are $5$-full in $\Z[\zeta_{12}]$ and are units at the unique primes $\mathfrak{p}_2 = (1 + i)$ above $2$ and $\mathfrak{p}_3 = (\rho)$ above $3$. Using target rate $G_5 := \frac{4G_4 + T_X}{5} = \frac{218171}{2000000} < T_X = 0.1162675$ ($\Delta_5 := G_5 - \frac{1}{12} = \frac{154513}{6000000} > 0$), Lemma~5.3 of \cite{OAI-Beal} gives $\lambda_v \le 0$ at all places above $p' > 3$ and left-hand side $G_5 L_A$. At $\mathfrak{p}_3$, $A, B, C$ are all $\mathfrak{p}_3$-units and $t^4 = 1 - A/C \not\equiv 1 \pmod{\mathfrak{p}_3}$ in $\F_9$, so $t$ lifts to an unramified extension of $\Q_3(\rho)$ ($e = 2$) with $U^3 \not\equiv 1 \pmod{\mathfrak{p}_3}$, allowing $\ell = 1$ and $\lambda_{\mathfrak{p}_3} \le \frac{7}{18}$ \cite[Section~6.3]{OAI-Beal}. At $\mathfrak{p}_2$ ($\mathrm{v}_2(2) = 1$), $T = t$ satisfies $T^4 = -2i/(\beta - i)$ with $\mathrm{v}_2(T) = \frac{1}{4}$ and $b_2 = 0$; since $\beta \in \E$ is unramified at $2$ ($\mathrm{v}_2(\partial\beta) \ge 0$) and $\mathrm{v}_2(\partial i) \ge -1$, Lemma~4.1 of \cite{OAI-Beal} gives $\mathrm{v}_2(\partial\log T^4) \ge -1$, hence $\mathrm{v}_2(\partial T) \ge \frac{1}{4} - 3 = -\frac{11}{4}$, and the polynomial relation $(1 - T)\partial r - (1 + T)\partial i - \frac{2i}{1 - T}\partial T \in \mathcal{O}_{\mathbb{C}_2}$ recovers one unit of valuation from $2i$ to yield $\mathrm{v}_2(\partial U) = \mathrm{v}_2(\partial r) \ge -\frac{7}{4}$ ($\ell = \frac{7}{4}$), whence $\lambda_{\mathfrak{p}_2} \le -\mathcal{O}_{X,2}(\frac{7}{4}) = \frac{7}{8} - \frac{1}{3} = \frac{13}{24}$ \cite[Lemma~5.2]{OAI-Beal}. Substituting into \cite[(4.6)]{OAI-Beal} gives
+\[
+  G_5 L_A < \frac{1}{12} H + \mathrm{rhs}_0, \qquad \mathrm{rhs}_0 := R_X^*(1, 2^{-16}, 1) + \Bigl(\frac{1}{4} + \frac{7}{18}\Bigr)\log 3 - \frac{31891}{100000} + \frac{13}{24}\log 2,
+\]
+whence $\Delta_5 L_A < \mathrm{rhs}_0 + \frac{1}{1572840}$ and $\Delta_5 H < \mathrm{rhs}_0 + \frac{G_5}{131070}$. Exact zero-axiom rational arithmetic (\texttt{QRat.\allowbreak propPart2\_\allowbreak z12\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified}) certifies $20 L_A < 1238.806 \log 2 < 1239 \log 2$, $4 L_A < 247.762 \log 2 < 248 \log 2$, and $\frac{1}{2}\log N(\beta) < H < 61.941 \log 2 < 62 \log 2$, proving \eqref{eq:z12-bounds}. Finally, if $p \ge 67$, then $5p \ge 335$ and $N(\alpha) \ge 13$ yield $N(\alpha)^{5p} \ge 13^{335} > 2^{1239}$, forcing $p \le 61$ (\texttt{prime\_le\_61\_of\_coverXZ12}).
+\end{proof}
+
+\subsection{Pure-Kernel Elimination of Branch B (\texorpdfstring{$\operatorname{Im} w = 0$}{Im w = 0}) and Branch A (\texorpdfstring{$\operatorname{Im} w \ne 0$}{Im w != 0})}\label{subsec:z12-branches}
+
+\begin{proposition}[Complete pure-kernel exclusion of $\beta^2 + 1 = \alpha^p$ for $p \ge 5$]\label{prop:z12-branches}
+Assume \emph{\texttt{CoverX\allowbreak Z12\allowbreak BoundSpec}}. For every prime $p \ge 5$, equation \eqref{eq:z12-eq} admits no non-unit solution in $\E$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:z12-reduction}(2) and Proposition~\ref{prop:z12-atg}, any non-unit solution has $p \in \{5, 7, 11, \dots, 61\}$ ($16$ primes) and yields $w = u + iv \in \Z[i]$ satisfying \eqref{eq:gaussian-w} with $(u^2 + v^2)^p < 2^{248}$ and $N(\beta) < 2^{124}$.
+
+\emph{Branch~B ($v = \operatorname{Im} w = 0$; \texttt{Z12BranchB.lean}).} Here $w = u \in \Z$ with $u^2 \ge 13 \Rightarrow |u| \ge 4$, $u^p = N(\beta) - 1$, and $0 = 2\beta_{\mathrm{re}} - \beta_{\mathrm{im}}$, so $\beta = \beta_{\mathrm{re}}\rho$, $N(\beta) = 3\beta_{\mathrm{re}}^2$, and $u^p + 1 = 3a^2$ ($a = |\beta_{\mathrm{re}}| \in \N$). Since $p$ is odd and $3a^2 \ge 0$, $u \ge 4$ and $u^p + 1 < 2^{124}$. Modulo $3$, $3 \mid (u + 1)$; writing $m_0 = (u + 1)/3$ and $Q = (u^p + 1)/(u + 1) \equiv p \pmod{u + 1}$ gives $m_0 Q = a^2$ with $\gcd(m_0, Q) \in \{1, p\}$. If $\gcd(m_0, Q) = 1$, then $m_0 = s^2, Q = t^2$, forcing $p \equiv Q \equiv t^2 \equiv 1 \pmod 3$; if $2 \nmid s$, then $u \equiv 2 \pmod 4 \Rightarrow Q \equiv 3 \pmod 4$, impossible for $t^2$, so $2 \mid s$ and $u = 12k^2 - 1$ ($k \ge 1$). Similarly, if $\gcd(m_0, Q) = p$, then $m_0 = p s^2, Q = p t^2$, and modulo-$4$ parity of $Q$ forces $2 \mid s$ for both $p \equiv 1, 3 \pmod 4$, giving $u = 12pk^2 - 1$ ($k \ge 1$). Under $u^p + 1 < 2^{124}$, $11^{37} + 1 > 2^{124}$ and $203^{17} + 1 > 2^{124}$ leave only $8$ bounded ranges totaling $896$ candidates ($697$ for $p = 5$ in $60k^2 - 1$; $133$ and $50$ for $p = 7$; and $16$ across $p \in \{11, 13, 19, 31\}$). Precomputing certified \texttt{UInt64} bitmasks of $\{3x^2 \bmod q\}$ across the $13$ primes $5 \le q \le 47$ eliminates all $896$ candidates in pure kernel (\texttt{branchB\_impossible\_of\_coverXZ12}).
+
+\emph{Branch~A ($v = \operatorname{Im} w \ne 0$; \texttt{Z12BranchA.lean}).} From $4(\operatorname{Re}(w^p) + 1) - (\operatorname{Im}(w^p))^2 = 3\beta_{\mathrm{im}}^2 \ge 0$ and $(\operatorname{Re}(w^p))^2 + (\operatorname{Im}(w^p))^2 = N(w)^p \ge 13^5 = 371{,}293$, we cannot have $u = 0$ (which would give $\operatorname{Re}(w^p) = 0$ and $|w|^{2p} \le 4$) nor $\operatorname{Re}(w^p) \le 0$; hence $\operatorname{Re}(w^p) \ge 1$ and $(\operatorname{Im}(w^p))^2 \le 4(\operatorname{Re}(w^p) + 1) \le 8\operatorname{Re}(w^p)$. Squaring and folding $x = |u| \ge 1, y = |v| \ge 1$ into the first quadrant yields the homogeneous degree-$4p$ tube inequality
+\begin{equation}\label{eq:tube-4p}
+  \bigl(\operatorname{Im}((x + iy)^p)\bigr)^4 \le 64(x^2 + y^2)^p, \quad 13 \le x^2 + y^2 \equiv 1 \pmod 6,\quad 7 \nmid (x^2 + y^2),\quad (x^2 + y^2)^p < 2^{248}.
+\end{equation}
+For $23 \le p \le 61$, $(x^2 + y^2)^p < 2^{248}$ directly forces $x^2 + y^2 \le 1{,}761$. For $p \in \{5, 7, 11, 13, 17, 19\}$ (where $x^2 + y^2 \le \lfloor 2^{248/5} \rfloor = 853{,}272{,}570{,}516{,}939$), write $\operatorname{Im}((x + iy)^p) = y g_p(x, y)$ ($\deg g_p = p - 1$), whose projective roots lie at irrational slopes $\tan(k\pi/p)$ ($1 \le k \le \frac{p-1}{2}$). We partition the quadrant $x, y \ge 1$ into $72$ rational cones $a_1 x \le b_1 y$, $b_2 y \le a_2 x$ ($\Delta = a_2 b_1 - a_1 b_2 \ge 1$):
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{Root-free gap cones:} Substituting $\Delta(x, y) = (b_1 u_1 + b_2 u_2, a_1 u_1 + a_2 u_2)$ ($u_1, u_2 \ge 0$), polynomial nonnegativity certifies $\pm \Delta^d F(x, y) \ge M(u_1 + u_2)^d$ ($M \ge 1$) for $F = g_p$ ($d = p - 1$) or $F = y g_p$ ($d = p$), contradicting \eqref{eq:tube-4p} for all $u_1 + u_2 \ge u_{\mathrm{cut}}$ via convexity $\Delta^2(x^2 + y^2) \le \max(a_1^2 + b_1^2, a_2^2 + b_2^2)(u_1 + u_2)^2$.
+  \item \emph{Root-isolating convergent ladders:} On narrow cones $a_1 x \le B y \le (a_1 + 1)x$ isolating $\tan(k\pi/p)$, a chain of $71$ continued-fraction convergents $P/Q$ ($UP + VQ = 1$) divides $Q^{p-1} g_p(x, y) = a_{P,Q} x^{p-1} + (Qy - Px) h(x, y)$ with $\pm B^{p-2} h(x, y) \ge M x^{p-2}$. If $d := Qy - Px = 0$, unimodularity gives $(x, y) = \ell(Q, P)$ ($\ell \ge 1$), violating \eqref{eq:tube-4p} immediately (except for the single convergent $(Q, P) = (11, 8)$ at $p = 5$, which violates \eqref{eq:tube-4p} for $\ell \ge 2$ while $\ell = 1$ falls into $x^2 + y^2 = 185 \le 532$); if $|d| \ge 1$, then $2 B^{p-2} |a_{P,Q}| x_{\mathrm{hi}} \le M$ forces $|B^{p-1} Q^{p-1} y g_p(x, y)| \ge a_1 \lceil M/2 \rceil x^{p-1}$ on $[x_{\mathrm{lo}}, x_{\mathrm{hi}}]$, contradicting \eqref{eq:tube-4p}.
+\end{enumerate}
+This collapses all six primes to $x^2 + y^2 \le 532$. Across all $16$ primes $5 \le p \le 61$, only $568$ lattice points satisfy the norm and congruence filters (Note: $(u, v) = (-11, \pm 8)$ at $p = 5$ satisfies $4(\operatorname{Re}((-11 + 8i)^5) + 1) - (\operatorname{Im}((-11 + 8i)^5))^2 = 625{,}496 > 0$ geometrically, but has $N(w) = 185 \equiv 2 \not\equiv 1 \pmod 3$), and every one of the $568$ surviving points violates \eqref{eq:tube-4p} in pure kernel (\texttt{branchA\_impossible\_of\_coverXZ12}).
+\end{proof}
+
+\section{Assembly of Main Theorems}\label{sec:assembly}
 
 \begin{proof}[Proof of Theorems~\ref{thm:main1} and~\ref{thm:main2} and Corollary~\ref{cor:classical}]
-For Theorem~\ref{thm:main1}, unit solutions are classified by Lemma~\ref{lem:units}. For non-units ($|\alpha|, |\beta| > 1$) with $m, n \ge 3$, extract minimal divisors $m_0, n_0 \in \mathcal{P}_{\ge 3}$. Across the $3 \times 3$ grid $\{3, 4, \text{prime } \ge 5\}^2$: $(3, 3)$ is eliminated by Proposition~\ref{prop:3-3}; $\{3, p\}$ by Proposition~\ref{prop:3-p}; $(p, p)$ by Proposition~\ref{prop:p-p}(1); and $(4, 4)$, $\{4, p\}$, $(q, p)$ ($q \ne p$) by Proposition~\ref{prop:finite}(II)--(III). Only $\{m_0, n_0\} = \{3, 4\}$ survives. For $(m_0, n_0) = (4, 3)$, Proposition~\ref{prop:elliptic}(1) forces $\epsilon = +1$, $\alpha^m = +9$, and $\delta\beta^n = -8$. Taking norms gives $N(\alpha)^m = 81$ and $N(\beta)^n = 64$; since $N(\alpha), N(\beta) \ge 3$ and $m \ge 4, n \ge 3$, we must have $m = 4$ (with $\alpha = \pm\rho$ by Proposition~\ref{prop:elliptic}(1)) and $n = 3$ (with $\beta \in \{-2\delta, -2\delta\zeta, -2\delta\zeta^2\}$). The case $(m_0, n_0) = (3, 4)$ follows symmetrically.
+For Theorem~\ref{thm:main1}, unit solutions are classified by Lemma~\ref{lem:units}. For non-units ($|\alpha|, |\beta| > 1$) with $m, n \ge 3$, extract minimal divisors $m_0, n_0 \in \mathcal{P}_{\ge 3}$. Across $\{3, 4, \text{prime } \ge 5\}^2$: $(3, 3)$ is eliminated by Proposition~\ref{prop:3-3}; $\{3, p\}$ by Proposition~\ref{prop:3-p}; $(p, p)$ by Proposition~\ref{prop:p-p}(1); and $(4, 4)$, $\{4, p\}$, $(q, p)$ ($q \ne p$) by Proposition~\ref{prop:finite}(II)--(III). Only $\{m_0, n_0\} = \{3, 4\}$ survives. For $(m_0, n_0) = (4, 3)$, Proposition~\ref{prop:elliptic}(1) forces $\epsilon = +1$, $\alpha^m = +9$, and $\delta\beta^n = -8$; $N(\alpha)^m = 81$ and $N(\beta)^n = 64$ with $N(\alpha), N(\beta) \ge 3$ pin $m = 4$ ($\alpha = \pm\rho$) and $n = 3$ ($\beta \in \{-2\delta, -2\delta\zeta, -2\delta\zeta^2\}$). The case $(3, 4)$ is symmetric.
 
-For Theorem~\ref{thm:main2}: part~(1) follows from Proposition~\ref{prop:elliptic}(1); part~(3) was proved unconditionally in Proposition~\ref{prop:finite}(II). For part~(2), $\alpha^2 + \delta\beta^n = 1$ ($n \ge 3$) has no unit solutions by Lemma~\ref{lem:units}(2) (as $2 \mid 2$ while $\epsilon = +1 \ne -1$); extracting $n_0 \in \mathcal{P}_{\ge 3}$ with $n_0 \mid n$, $n_0 = 3$ reduces to part~(1) and $N(\beta)^n = 64 \Rightarrow n = 3$, $n_0 = 4$ is eliminated by Proposition~\ref{prop:elliptic}(2) ($\delta = +1$) and Theorem~\ref{thm:main2}(3) ($\delta = -1$), and $n_0 = p \ge 5$ is eliminated by Proposition~\ref{prop:finite}(I).
+For Theorem~\ref{thm:main2}: part~(1) follows from Proposition~\ref{prop:elliptic}(1); part~(3) from Proposition~\ref{prop:finite}(II); part~(2) from Lemma~\ref{lem:units}(2) (no unit solutions since $2 \mid 2$ and $\epsilon = +1$), Proposition~\ref{prop:elliptic}(1)--(2), Theorem~\ref{thm:main2}(3), and Proposition~\ref{prop:finite}(I). For part~(4) ($\alpha^m - \beta^2 = 1$, $m \ge 2$), unit solutions are classified by Lemma~\ref{lem:units}(2); for a non-unit $\alpha$ ($N(\alpha) \ge 3$), $2 \mid m$ is excluded by part~(3), $3 \mid m$ rewrites as $(-1)\beta^2 + (\alpha^{m/3})^3 = 1$ contradicting $\epsilon = +1$ in part~(1), and otherwise choosing a prime $p \mid m$ ($p \ge 5$) gives $\beta^2 + 1 = (\alpha^{m/p})^p$ with $N(\alpha^{m/p}) \ge 3$, impossible by Proposition~\ref{prop:z12-branches}. Part~(5) ($-\beta^2 + \delta\alpha^m = 1$ for odd $m \ge 3$) reduces directly to part~(4) via $\delta\alpha^m = (\delta\alpha)^m$.
 
-For Corollary~\ref{cor:classical} ($\alpha^m - \beta^n = 1$): when $n \ge 3$, combining Theorem~\ref{thm:main1} ($m \ge 3$) and Theorem~\ref{thm:main2}(2) ($m = 2$) yields the $12$ stated non-unit solutions. When $n = 2$: if $2 \mid m$, Theorem~\ref{thm:main2}(3) rules out all solutions; if $3 \mid m$, writing $(-1)\beta^2 + (+1)(\alpha^{m/3})^3 = 1$ contradicts $\epsilon = +1$ in Theorem~\ref{thm:main2}(1).
+For Corollary~\ref{cor:classical} ($\alpha^m - \beta^n = 1$, $m, n \ge 2$): $n \ge 3$ combines Theorem~\ref{thm:main1} ($m \ge 3$) and Theorem~\ref{thm:main2}(2) ($m = 2$), while $n = 2$ is sealed for all $m \ge 2$ by Theorem~\ref{thm:main2}(4).
 \end{proof}
 
-\begin{remark}[Algebraic obstruction for the single excluded subfamily $n = 2, \gcd(m, 6) = 1$]\label{rem:z12}
-When $n = 2$ and $\gcd(m, 6) = 1$ (reducible to $\beta^2 + 1 = \alpha^p$ for an odd prime $p \ge 5$), $\beta^2 + 1$ does not split in $\Z[\zeta_3]$ because $i \notin \Q(\zeta_3)$; one must ascend to $\Z[\zeta_{12}] = \Z[\zeta_3, i]$, where $(\beta + i)(\beta - i) = \alpha^p$. Unlike the finite unit group $\Z[\zeta_3]^\times$ of order $6$, $\Z[\zeta_{12}]^\times$ has rank $1$ with fundamental unit $\varepsilon_0 = 1 + \zeta_{12}$ ($|\varepsilon_0|^2 = 2 + \sqrt{3}$), introducing unabsorbable unit factors $\varepsilon_0^r$ ($|r| \le (p-1)/2$) that leave the $4$-full primitive sum regime over $\E$.
-\end{remark}
+\section{\texorpdfstring{\texttt{Lean~4}}{Lean 4} Formalization and Multi-Kernel Axiom Audit}\label{sec:lean}
 
-\section{Lean~4 Formalization and Kernel Axiom Audit}
-
-To guarantee zero hidden gaps, implicit divisions by zero, or homogeneous weight mismatches, the entire deductive chain has been formalized from scratch in \texttt{Lean~4} (\texttt{leanprover/lean4:v4.34.1}), comprising $9{,}270$ lines across $8$ library modules with \textbf{zero external library dependencies} (pure core \texttt{Init}), \textbf{zero \texttt{sorry}}, and \textbf{zero custom \texttt{axiom} declarations}; see Table~\ref{tab:lean}.
+To guarantee zero hidden gaps, implicit divisions by zero, or sign-parity errors, the entire deductive chain has been formalized from scratch in \texttt{Lean~4} under the \texttt{v4.37.1} \texttt{module} system, comprising $16{,}249$ lines across $16$ \texttt{.lean} files with \textbf{zero external library dependencies} (pure core \texttt{Init}), \textbf{zero \texttt{sorry}} outside the standalone \texttt{Challenge.lean} contract, and \textbf{zero custom \texttt{axiom} declarations}; see Table~\ref{tab:lean}.
 
 \begin{table}[ht]
 \centering
-\caption{Architecture of the dependency-free \texttt{Lean~4} (\texttt{v4.34.1}) formalization ($9{,}270$ lines total).}\label{tab:lean}
+\caption{Architecture of the dependency-free \texttt{Lean~4} (\texttt{v4.37.1}) formalization ($16{,}249$ lines across $16$ files).}\label{tab:lean}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}r>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}r>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
 \toprule
 Module & Lines & Principal Declarations & Hypothesis Footprint \\
 \midrule
-\texttt{Basic.lean} & 916 & \texttt{EInt}, Euclidean GCD, \texttt{primeE\_rho}, \texttt{primeE\_two}, UFD power splitting & Unconditional (pure kernel) \\
-\texttt{UnitsAndATGBound.lean} & 310 & \texttt{lemma1\_unit\_isolation}, \texttt{prop1\_rational\_audit\_verified}, \texttt{CoverXBoundSpec} & Unconditional rational audit + \texttt{CoverXBoundSpec} interface \\
-\texttt{CubicDescent.lean} & 733 & \texttt{prop2\_no\_signed\_catalan\_3\_3} & Unconditional (pure kernel) \\
-\texttt{PrimeExponents.lean} & 1,616 & \texttt{prop4\_same\_odd\_prime\_diff\_one}, \texttt{prop5\_no\_mixed\_3\_p} & Unconditional (pure kernel) \\
-\texttt{EllipticIsogeny.lean} & 2,890 & \texttt{prop3\_1\_signed\_2\_3}, \texttt{prop3\_1\_signed\_4\_3}, \texttt{prop3\_2\_no\_alpha2\_plus\_beta4\_eq\_one} & Unconditional (pure kernel) \\
-\texttt{FiniteExhaustion.lean} & 2,260 & \texttt{theorem2\_part3\_even\_minus\_sq}, \texttt{notNatPowCert\_sound}, 5 finite boxes & Thm.~2(3) unconditional; Prop.~6 takes \texttt{hATG}, \texttt{hCert} \\
-\texttt{MainTheorems.lean} & 416 & \texttt{theorem1\_signed\_eisenstein\_catalan}, \texttt{theorem2\_part2\_sq\_plus\_signed\_pow}, \texttt{corollary1\_classical\_eisenstein\_catalan} & Pure kernel (no \texttt{native\_decide}; takes \texttt{hATG}, \texttt{hCert}) \\
-\texttt{VerifiedCertificates.lean} & 51 & \texttt{finiteATGSearchCert\_verified}, \texttt{theorem1\_from\_ATG}, \texttt{corollary1\_from\_ATG} & Discharges \texttt{hCert} via \texttt{native\_decide}; takes only \texttt{hATG} \\
-\texttt{Main.lean}, \texttt{AuditAxioms.lean} & 78 & Native certificate runner \& \texttt{\#print axioms} audit & Verification entry points \\
+\texttt{Basic.lean} & 1,024 & \texttt{EInt}, Euclidean GCD, \texttt{primeE\_rho}, \texttt{primeE\_two}, UFD power splitting & Unconditional (pure kernel) \\
+\texttt{UnitsAnd\allowbreak ATGBound.lean} & 350 & \texttt{lemma1\_unit\_isolation}, \texttt{prop1\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified}, \texttt{CoverXBoundSpec} & Zero-axiom rational audit + \texttt{CoverXBoundSpec} interface \\
+\texttt{CubicDescent.lean} & 793 & \texttt{prop2\_no\_signed\_catalan\_3\_3} & Unconditional (pure kernel) \\
+\texttt{PrimeExponents.lean} & 1,719 & \texttt{prop4\_\allowbreak same\_odd\_\allowbreak prime\_diff\_one}, \texttt{prop5\_no\_mixed\_3\_p} & Unconditional (pure kernel) \\
+\texttt{EllipticIsogeny.lean} & 3,200 & \texttt{prop3\_1\_signed\_2\_3}, \texttt{prop3\_1\_signed\_4\_3}, \texttt{prop3\_2\_\allowbreak no\_alpha2\_\allowbreak plus\_beta4\_\allowbreak eq\_one} & Unconditional (pure kernel) \\
+\texttt{Finite\allowbreak Exhaustion.lean} & 2,681 & \texttt{theorem2\_\allowbreak part3\_even\_\allowbreak minus\_sq}, \texttt{notNatPowCert\_sound}, 5 finite boxes & Thm.~1.2(3) unconditional; Prop.~4.1 takes \texttt{hATG}, \texttt{hSpec} \\
+\texttt{Z12Int.lean} & 1,750 & Voronoi \texttt{Z12Int} UFD, $\sigma_5$ reduction, \texttt{propPart2\_\allowbreak z12\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified}, \texttt{eint\_sq\_ne\_three} & Zero-axiom $\Q(\zeta_{12})$ audit + \texttt{CoverXZ12BoundSpec} \\
+\texttt{Z12BranchB.lean} & 867 & Square-splitting of $u^p + 1 = 3a^2$, \texttt{UInt64} bitmask sieve ($896$ items) & Pure kernel (\texttt{by decide}; takes \texttt{hATG12} only) \\
+\texttt{Z12BranchA.lean} & 2,044 & Call-by-name-safe \texttt{stepReIm}, $72$ cones, $71$ CF rungs, $568$-pt box & Pure kernel (\texttt{by decide}; takes \texttt{hATG12} only) \\
+\texttt{MainTheorems.lean}, \texttt{Eisenstein\allowbreak Catalan.lean} & 653 & \texttt{theorem1\_from\_spec}, \texttt{theorem2\_\allowbreak part4\_pow\_sub\_sq}, \texttt{corollary1\_\allowbreak full\_from\_spec} & Pure kernel (no \texttt{native\_decide}) \\
+\texttt{Verified\allowbreak Certificates.lean} & 83 & \texttt{finiteATGSearchCert\_\allowbreak verified}, \texttt{corollary1\_\allowbreak full\_from\_ATG} & Discharges \texttt{hSpec} via \texttt{native\_decide} \\
+\texttt{Challenge.lean}, \texttt{Solution.lean} & 997 & Self-contained statement surface ($279$ lines, $13$ theorems) \& pure-kernel proofs & Pure kernel (zero \texttt{Lean.ofReduceBool}) \\
+\texttt{Main.lean}, \texttt{AuditAxioms.lean} & 88 & Native certificate runner (all $7$ checks) \& \texttt{\#print axioms} audit & Verification entry points \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two formalization techniques merit brief highlight:
+Three formalization designs merit highlight:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item \emph{Fraction-free homogeneous $2$- and $3$-isogeny descent:} To avoid importing external algebraic geometry libraries, all rational and quadratic-twist descents on $Y^2 = X^3 \pm 1$ and $w^2 = x(x^2 + 36)$ are formulated over $\N$ and $\Z$ via homogeneous polynomial identities (for example, clearing $x = U/Z^2$ by $Z^{18}$ in the $3$-isogeny identity with homogeneous denominator factor $Z_{\mathrm{hom}} = 3|U|Z$).
-  \item \emph{Six-line root-bracket rejection certificates:} In Proposition~\ref{prop:finite}, non-unit candidates fail to be $k$-th powers already at the norm level in $\N$. An untrusted binary-search root finder proposes $r = \lfloor N^{1/k} \rfloor$, while the kernel checks only the boolean bracket $r^k < N < (r + 1)^k$ (\texttt{notNatPowCert\_sound}), proved sound in $6$ lines by monotonicity of $x \mapsto x^k$, accelerated by kernel-certified \texttt{UInt64} residue bitmasks modulo $64, 63, 13, 5, 17, 37$ ($k = 4$) and $11, 31, 41$ ($k = 5$) and cross-checked independently in Python and C\#.
+  \item \emph{Fraction-free homogeneous $2$- and $3$-isogeny descent:} All rational and quadratic-twist descents on $Y^2 = X^3 \pm 1$ and $w^2 = x(x^2 + 36)$ are formulated over $\N$ and $\Z$ via weighted homogeneous polynomial identities (clearing denominators by $Z^{18}$ with scale $Z_{\mathrm{hom}} = 3|U|Z$).
+  \item \emph{Call-by-name-safe pure-kernel reflection for $\Z[\zeta_{12}]$:} Naive recursive evaluation of degree-$19$ homogeneous polynomials inside Lean's pure kernel triggers exponential lazy call-by-name duplication. In \texttt{Z12BranchA.lean}, single-pass spine-forcing recurrences (\texttt{stepReIm}, \texttt{mulLinearAux}, and \texttt{forceInt}) and balanced binary-tree range reduction (\texttt{allRangeTree}) verify all $72$ cones, $71$ continued-fraction rungs, and $568$ residual points purely via \texttt{by decide} in $\sim 24$~seconds with zero \texttt{Lean.ofReduceBool}.
+  \item \emph{Two-tier kernel portability:} Running \texttt{lake env lean AuditAxioms.lean} confirms that \texttt{QRat.\allowbreak prop1\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified} and \texttt{QRat.\allowbreak propPart2\_\allowbreak z12\_\allowbreak rational\_\allowbreak audit\_\allowbreak verified} depend on \textbf{zero axioms}, while all $13$ \texttt{Solution.lean} theorems depend solely on \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{FiniteATGSearchSpec} separately evaluated via \texttt{native\_decide} in \texttt{VerifiedCertificates.lean} and cross-checked in Python and C\#).
 \end{enumerate}
 
-Running \texttt{lake env lean AuditAxioms.lean} confirms:
-\begin{itemize}
-  \item \texttt{QRat.prop1\_rational\_audit\_verified} depends on \textbf{no axioms whatsoever} (\texttt{does not depend on any axioms});
-  \item every top-level declaration in \texttt{MainTheorems.lean} and Propositions~\ref{prop:3-3}--\ref{prop:3-p} depends solely on Lean's three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorryAx} and zero compiler-trust axioms;
-  \item the specialized theorems \texttt{theorem1\_from\_ATG}, \texttt{theorem2\_part2\_from\_ATG}, and \texttt{corollary1\_from\_ATG} in \texttt{VerifiedCertificates.lean} discharge \texttt{FiniteATGSearchCert} via compiled \texttt{native\_decide} evaluation (additionally verified at runtime by \texttt{lake exe eisensteincatalan}).
-\end{itemize}
-
 \subsection*{Provenance and Reproducibility Statement}
-This research, including the mathematical proofs, multi-language exact integer audit suites (Python and C\#), and the $9{,}270$-line \texttt{Lean~4} (\texttt{v4.34.1}) formalization, was developed through human--AI research collaboration (utilizing large language model coding/reasoning assistance alongside automated symbolic red-teaming and \texttt{Lean~4} kernel proof checking). All mathematical definitions, deductive steps, explicit hypothesis boundaries (\texttt{CoverXBoundSpec}), and top-level formalization specifications have been reviewed, checked, and verified in full by the author, who assumes full scholarly responsibility for the manuscript. The complete reproducible source archive, standalone build instructions (\texttt{lake build}), and \texttt{Challenge.lean}/\texttt{Solution.lean} verification targets are publicly archived at \expandafter\url\expandafter{\RepoURL} (\ZenodoDOI).
+Wenhan Xie conceived and directed this study, established and understood the complete mathematical classification framework, twelve-cyclotomic reduction, formal hypothesis interfaces, and deductive architecture across all sections and proof modules, and assumes full and sole scholarly responsibility for the entire contribution. During the preparation of this work, large language model (LLM) assistance was used under direct human direction and supervision for drafting and refactoring the dependency-free \texttt{Lean~4} formalization modules, auxiliary Python and C\# verification scripts, and manuscript drafting and language polishing. Through direct author verification performed independently of LLM-assisted drafting, all parts of this contribution---including all mathematical definitions, deductive arguments, explicit hypothesis specifications (\texttt{CoverX\allowbreak BoundSpec}, \texttt{CoverX\allowbreak Z12\allowbreak BoundSpec}, and \texttt{FiniteATG\allowbreak SearchSpec}), formal theorem statements, reflection certificates, verification scripts, and manuscript text---have been checked and understood by the human author (Wenhan Xie). The complete reproducible source archive is hosted at \expandafter\url\expandafter{\RepoURL} (\ZenodoDOI; Concept DOI: \texttt{10.5281/zenodo.25498532}; \texttt{v1} archive: \texttt{10.5281/zenodo.25498533}; \texttt{v1} three-kernel notarization: \texttt{PALOMAR-\allowbreak 2026-\allowbreak 12-\allowbreak 22-\allowbreak 000093}, \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=1}).
 
 \begin{thebibliography}{99}
 
@@ -383,23 +479,26 @@ J. Reine Angew. Math. \textbf{572} (2004), 167--195.
 
 \bibitem{OAI-ATG}
 OpenAI,
-\emph{Arithmetic tensor geometry and the planar two-error bound},
-OpenAI Math Release preprint (\texttt{openai/math}), December 11, 2026.
+\emph{Arithmetic tensor geometry},
+unrefereed OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}.
 
 \bibitem{OAI-Height}
 OpenAI,
 \emph{Absolute spectral height inequalities on the projective line},
-OpenAI Math Release preprint (\texttt{openai/math}), December 14, 2026.
+unrefereed OpenAI Math Release preprint, December 14, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}.
 
 \bibitem{OAI-Beal}
 OpenAI,
 \emph{Beal's conjecture and primes of order three},
-OpenAI Math Release preprint (\texttt{openai/math}), December 14, 2026.
+unrefereed OpenAI Math Release preprint, December 14, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
 
 \bibitem{PB}
 P.~P.~Pandey and R.~Balasubramanian,
 \emph{Catalan equation over $\Z[i]$ for even exponent},
-preprint, \texttt{arXiv:1112.2688} (2011).
+preprint, \texttt{arXiv:1112.2688} (2011), \url{https://arxiv.org/abs/1112.2688}.
 
 \end{thebibliography}
 

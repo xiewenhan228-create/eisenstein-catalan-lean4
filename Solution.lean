@@ -8,7 +8,7 @@ public import EisensteinCatalan.MainTheorems
 # Solution Module for Palomar / Comparator
 
 Supplies pure-kernel (`propext`, `Quot.sound`, `Classical.choice` only; zero `sorry`,
-zero `Lean.ofReduceBool`) proofs of all 11 declarations in `Challenge.lean`.
+zero `Lean.ofReduceBool`) proofs of all 13 declarations in `Challenge.lean`.
 -/
 
 namespace EisensteinCatalanChallenge
@@ -127,6 +127,18 @@ structure CoverXBoundSpec : Prop where
       (T3 = 1 ∨ T3 = -1) →
       (norm T1) ^ (5 : Nat) < (2 : Int) ^ (562 : Nat) ∧
       (norm T2) ^ (5 : Nat) < (2 : Int) ^ (562 : Nat)
+
+/-- Explicit hypothesis interface isolating the upstream Cover-X spectral height inequality
+    over `ℚ(ζ₁₂)` applied to `(β + i) - (β - i) = 2i` for `β² + 1 = α^p` (`p ≥ 5` prime). -/
+structure CoverXZ12BoundSpec : Prop where
+  bound_sq_add_one_eq_pow :
+    ∀ (α β : EInt) (p : Nat),
+      IsNatPrime p → 5 ≤ p →
+      α ≠ 0 → ¬IsUnitE α →
+      β ^ (2 : Nat) + 1 = α ^ p →
+      (norm α) ^ (5 * p) < (2 : Int) ^ (1239 : Nat) ∧
+      (norm α) ^ p < (2 : Int) ^ (248 : Nat) ∧
+      norm β < (2 : Int) ^ (124 : Nat)
 
 /-- Explicit mathematical specification of the five finite bounded lattice boxes to which
     Proposition 4.1 reduces all remaining high-exponent non-unit branches under `CoverXBoundSpec`.
@@ -340,6 +352,20 @@ private theorem bridge_coverX (h : CoverXBoundSpec) : EisensteinCatalan.CoverXBo
     have hb := h.bound_val3_at_two (ofE T1) (ofE T2) (ofE T3) hp'
       (ofE_full4Away2Val3E hf1) (ofE_full4Away2Val3E hf2) (ofE_full4Away2Val3E hf3) hT3'
     rwa [ofE_norm, ofE_norm] at hb
+
+private theorem bridge_coverXZ12 (h : CoverXZ12BoundSpec) :
+    EisensteinCatalan.CoverXZ12BoundSpec := by
+  refine ⟨?_⟩
+  intro α β p hp h5 hα0 hαu heq
+  have hα0' : ofE α ≠ 0 := fun h0 => hα0 (ofE_inj h0)
+  have hαu' : ¬IsUnitE (ofE α) := fun hu =>
+    hαu (by have h' := (toE_isUnitE_iff (ofE α)).mp hu; rwa [toE_ofE] at h')
+  have heq' : (ofE β) ^ (2 : Nat) + 1 = (ofE α) ^ p := by
+    apply toE_inj
+    rw [toE_add, toE_pow, toE_one, toE_pow, toE_ofE, toE_ofE]
+    exact heq
+  have hb := h.bound_sq_add_one_eq_pow (ofE α) (ofE β) p hp h5 hα0' hαu' heq'
+  rwa [ofE_norm, ofE_norm] at hb
 
 private theorem bridge_searchSpec (h : FiniteATGSearchSpec) :
     EisensteinCatalan.FiniteATGSearchSpec := by
@@ -598,11 +624,48 @@ theorem chal_theorem2_part2_sq_plus_signed_pow
       · exact .inr (.inl rfl)
       · exact .inr (.inr rfl)
 
+theorem chal_theorem2_part4_pow_sub_sq
+    (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ (2 : Nat) = 1 ↔ IsUnitCatalanSol m 2 1 (-1) α β := by
+  have hmain := EisensteinCatalan.theorem2_part4_pow_sub_sq
+    (bridge_coverXZ12 hATG12) hm (toE_ne hα) (toE_ne hβ)
+  constructor
+  · intro heq
+    have heq' := congrArg toE heq
+    rw [toE_sub, toE_pow, toE_pow] at heq'
+    exact (toE_unitCatalanSol_iff m 2 1 (-1) α β).mpr (hmain.mp heq')
+  · intro hunit
+    apply toE_inj
+    rw [toE_sub, toE_pow, toE_pow]
+    exact hmain.mpr ((toE_unitCatalanSol_iff m 2 1 (-1) α β).mp hunit)
+
+theorem chal_theorem2_part5_neg_sq_add_signed_odd_pow
+    (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {δ : Int} {α β : EInt}
+    (hm : 3 ≤ m) (hodd : ¬(2 ∣ m)) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    ofInt (-1) * (β ^ (2 : Nat)) + ofInt δ * (α ^ m) = 1 ↔
+      IsUnitCatalanSol 2 m (-1) δ β α := by
+  have hm_odd : m % 2 = 1 := by
+    by_contra hne
+    exact hodd ⟨m / 2, by omega⟩
+  have hmain := EisensteinCatalan.theorem2_part5_neg_sq_add_signed_odd_pow
+    (bridge_coverXZ12 hATG12) hm hm_odd hδ (toE_ne hα) (toE_ne hβ)
+  constructor
+  · intro heq
+    have heq' := congrArg toE heq
+    rw [toE_add, toE_mul, toE_mul, toE_ofInt, toE_ofInt, toE_pow, toE_pow] at heq'
+    exact (toE_unitCatalanSol_iff 2 m (-1) δ β α).mpr (hmain.mp heq')
+  · intro hunit
+    apply toE_inj
+    rw [toE_add, toE_mul, toE_mul, toE_ofInt, toE_ofInt, toE_pow, toE_pow]
+    exact hmain.mpr ((toE_unitCatalanSol_iff 2 m (-1) δ β α).mp hunit)
+
 theorem chal_corollary1_classical_eisenstein_catalan
-    (hATG : CoverXBoundSpec) (hBox : FiniteATGSearchSpec)
+    (hATG : CoverXBoundSpec) (hATG12 : CoverXZ12BoundSpec) (hBox : FiniteATGSearchSpec)
     {m n : Nat} {α β : EInt}
     (hm : 2 ≤ m) (hn : 2 ≤ n)
-    (hscope : 3 ≤ n ∨ (2 ∣ m) ∨ (3 ∣ m))
     (hα : α ≠ 0) (hβ : β ≠ 0) :
     α ^ m - β ^ n = 1 ↔
       (IsUnitCatalanSol m n 1 (-1) α β ∨
@@ -610,8 +673,9 @@ theorem chal_corollary1_classical_eisenstein_catalan
         (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2)) ∨
        (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
         (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) := by
-  have hmain := EisensteinCatalan.corollary1_from_spec
-    (bridge_coverX hATG) (bridge_searchSpec hBox) hm hn hscope (toE_ne hα) (toE_ne hβ)
+  have hmain := EisensteinCatalan.corollary1_full_from_spec
+    (bridge_coverX hATG) (bridge_coverXZ12 hATG12) (bridge_searchSpec hBox)
+    hm hn (toE_ne hα) (toE_ne hβ)
   constructor
   · intro heq
     have heq' := congrArg toE heq

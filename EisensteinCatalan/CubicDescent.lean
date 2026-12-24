@@ -3,7 +3,7 @@ module
 /-
   EisensteinCatalan/CubicDescent.lean
   Proposition 2: Gauss's cyclotomic infinite descent mod ρ⁴ = 9 in E = Z[ζ₃].
-  Proves unconditionally (zero axioms, zero sorry) that ξ³ + η³ + θ³ = 0 has
+  Proves unconditionally (zero custom axioms, zero sorry) that ξ³ + η³ + θ³ = 0 has
   NO nonzero solutions in Z[ζ₃], and hence ε α³ + δ β³ ≠ 1 for all nonzero α, β ∈ Z[ζ₃].
 -/
 

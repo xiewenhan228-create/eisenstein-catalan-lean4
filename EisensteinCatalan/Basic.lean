@@ -7,7 +7,7 @@ module
   Exact arithmetic, Euclidean division, Bézout GCD, primality, and UFD coprime
   power splitting for the ring of Eisenstein integers E = Z[ζ₃] (ζ₃² + ζ₃ + 1 = 0)
   and for natural/rational integers.
-  100% self-contained in core Lean 4 (v4.34.1), zero external dependencies, zero sorry.
+  100% self-contained in core Lean 4 (v4.37.1), zero external dependencies, zero sorry.
 -/
 
 macro "by_contra " h:ident : tactic => `(tactic| refine Classical.byContradiction (fun $h => ?_))

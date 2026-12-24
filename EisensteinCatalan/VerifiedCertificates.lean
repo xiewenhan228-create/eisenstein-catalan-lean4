@@ -51,7 +51,7 @@ theorem theorem2_part2_from_ATG (hATG : CoverXBoundSpec)
        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) :=
   theorem2_part2_sq_plus_signed_pow hATG finiteATGSearchCert_verified hn hδ hα hβ
 
-/-- **Corollary 1** specialized with the machine-verified finite ATG box certificate. -/
+/-- **Corollary 1 (Restricted v1 interface)** specialized with the machine-verified finite ATG box certificate. -/
 theorem corollary1_from_ATG (hATG : CoverXBoundSpec)
     {m n : Nat} {α β : EInt}
     (hm : 2 ≤ m) (hn : 2 ≤ n)
@@ -64,5 +64,20 @@ theorem corollary1_from_ATG (hATG : CoverXBoundSpec)
        (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
         (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) :=
   corollary1_classical_eisenstein_catalan hATG finiteATGSearchCert_verified hm hn hscope hα hβ
+
+/-- **Corollary 1 (Full Unrestricted Classical Catalan Equation for ALL `m, n ≥ 2`)**
+    specialized with the machine-verified finite ATG box certificate, leaving only
+    the upstream Cover-X height bounds `CoverXBoundSpec` and `CoverXZ12BoundSpec`. -/
+theorem corollary1_full_from_ATG (hATG : CoverXBoundSpec) (hATG12 : CoverXZ12BoundSpec)
+    {m n : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hn : 2 ≤ n)
+    (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ n = 1 ↔
+      (IsUnitCatalanSol m n 1 (-1) α β ∨
+       (m = 2 ∧ n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2)) ∨
+       (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) :=
+  corollary1_full_classical_eisenstein_catalan hATG hATG12 finiteATGSearchCert_verified hm hn hα hβ
 
 end EisensteinCatalan

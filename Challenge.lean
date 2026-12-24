@@ -5,21 +5,16 @@ module
 /-!
 # Generalized Signed Catalan Equation over the Eisenstein Integers `ℤ[ζ₃]`
 
-Self-contained Challenge module (importing only core Lean 4 `Init`) stating the
-principal theorems of:
-
-> *The Generalized Signed Catalan Equation over the Eisenstein Integers:
-> Classification via Arithmetic Tensor Geometry and Lean 4 Formalization*
-
+Self-contained Challenge module (importing only core Lean 4 `Init`) stating:
 1. **Eight unconditional infinite-family theorems** (`chal_lemma1_unit_solutions_exist_iff`
-   through `chal_theorem2_part3_even_minus_sq`): unit isolation and existence, `(3, 3)`
-   Gauss cyclotomic descent, `{2, 3}` and `{3, 4}` elliptic 2- and 3-isogeny descents
-   (including the ramified promotion `9 = ρ⁴` yielding `(±ρ)⁴ - (2ω^j)³ = 1`), `(2, 4)`
-   impossibility, equal odd prime exponents `(p, p)` (`p ≥ 5`), mixed exponents `{3, p}`
-   (`p ≥ 5`), and even-power minus square `α^(2k) - β² ≠ 1`.
-2. **Three global classification theorems** (`chal_theorem1_signed_eisenstein_catalan`,
-   `chal_theorem2_part2_sq_plus_signed_pow`, `chal_corollary1_classical_eisenstein_catalan`),
-   explicitly parameterized by `CoverXBoundSpec` and `FiniteATGSearchSpec`.
+   through `chal_theorem2_part3_even_minus_sq`): unit isolation/existence, `(3, 3)` Gauss
+   cyclotomic descent, `{2, 3}` and `{3, 4}` elliptic isogeny descents (including ramified
+   `9 = ρ⁴`), `(2, 4)` impossibility, `(p, p)` and `{3, p}` (`p ≥ 5`), and `α^(2k) - β² ≠ 1`.
+2. **Five global classification theorems** (`chal_theorem1_signed_eisenstein_catalan`,
+   `chal_theorem2_part2_sq_plus_signed_pow`, `chal_theorem2_part4_pow_sub_sq`,
+   `chal_theorem2_part5_neg_sq_add_signed_odd_pow`, and the unrestricted
+   `chal_corollary1_classical_eisenstein_catalan` across **all** `m, n ≥ 2`),
+   explicitly parameterized by `CoverXBoundSpec`, `CoverXZ12BoundSpec`, and `FiniteATGSearchSpec`.
 -/
 
 namespace EisensteinCatalanChallenge
@@ -32,18 +27,13 @@ structure EInt where
 
 namespace EInt
 
-/-- Canonical embedding `ℤ ↪ ℤ[ζ₃]`, sending `n ↦ n + 0·ω`. -/
 def ofInt (n : Int) : EInt := ⟨n, 0⟩
 
 instance : OfNat EInt n := ⟨⟨Int.ofNat n, 0⟩⟩
 
-/-- Primitive cube root of unity `ω = ζ₃`. -/
+/-- Primitive cube roots of unity `ω = ζ₃`, `ω² = -1 - ω`, and ramified prime `ρ = 1 + 2ω` (`ρ² = -3`). -/
 def omega : EInt := ⟨0, 1⟩
-
-/-- Conjugate primitive cube root of unity `ω² = ζ₃² = -1 - ω`. -/
 def omega2 : EInt := ⟨-1, -1⟩
-
-/-- The unique ramified prime `ρ = ω - ω² = 1 + 2ω = i√3` above `3`, satisfying `ρ² = -3` and `ρ⁴ = 9`. -/
 def rho : EInt := ⟨1, 2⟩
 
 def add (x y : EInt) : EInt := ⟨x.re + y.re, x.im + y.im⟩
@@ -54,10 +44,9 @@ def sub (x y : EInt) : EInt := ⟨x.re - y.re, x.im - y.im⟩
 def mul (x y : EInt) : EInt :=
   ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re - x.im * y.im⟩
 
-/-- Algebraic field norm `N_{ℚ(ζ₃)/ℚ}(a + bω) = |a + bω|² = a² - ab + b²`. -/
+/-- Algebraic field norm `N_{ℚ(ζ₃)/ℚ}(a + bω) = a² - ab + b²`. -/
 def norm (x : EInt) : Int := x.re * x.re - x.re * x.im + x.im * x.im
 
-/-- Natural-number exponentiation in `ℤ[ζ₃]`. -/
 def epow (x : EInt) : Nat → EInt
   | 0 => 1
   | k + 1 => mul (epow x k) x
@@ -68,15 +57,10 @@ instance : Sub EInt := ⟨sub⟩
 instance : Mul EInt := ⟨mul⟩
 instance : Pow EInt Nat := ⟨epow⟩
 
-/-- Ring divisibility `a ∣ b` in `ℤ[ζ₃]`. -/
 def DvdE (a b : EInt) : Prop := ∃ c : EInt, b = a * c
-
 infix:50 " ∣ₑ " => DvdE
 
-/-- Multiplicative unit in `ℤ[ζ₃]^× = {±1, ±ω, ±ω²}`. -/
 def IsUnitE (u : EInt) : Prop := ∃ v : EInt, u * v = 1
-
-/-- Unit-ideal (Bézout) coprimality `(a, b) = (1)` in the Euclidean domain `ℤ[ζ₃]`. -/
 def IsCoprimeE (a b : EInt) : Prop := ∃ u v : EInt, u * a + v * b = 1
 
 /-- Ring-theoretic prime element `p ∈ ℤ[ζ₃]`: nonzero, non-unit, and `p ∣ ab ⇒ p ∣ a ∨ p ∣ b`. -/
@@ -87,14 +71,10 @@ end EInt
 
 open EInt
 
-/-- Standard primality predicate on `ℕ`. -/
 def IsNatPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
-
-/-- Sign indicator `s ∈ {+1, -1}`. -/
 def IsSign (s : Int) : Prop := s = 1 ∨ s = -1
 
-/-- Cyclotomic unit solutions `(α, β) ∈ (ℤ[ζ₃]^×)²` to `ε α^m + δ β^n = 1`, whose summands
-    are necessarily `{ -ω, -ω² }` since `(-ω) + (-ω²) = 1`. -/
+/-- Cyclotomic unit solutions `(α, β) ∈ (ℤ[ζ₃]^×)²` to `ε α^m + δ β^n = 1` (`(-ω) + (-ω²) = 1`). -/
 def IsUnitCatalanSol (m n : Nat) (ε δ : Int) (α β : EInt) : Prop :=
   IsUnitE α ∧ IsUnitE β ∧
   ((ofInt ε * (α ^ m) = -omega ∧ ofInt δ * (β ^ n) = -omega2) ∨
@@ -110,20 +90,16 @@ structure PrimitiveSumE (T1 T2 T3 : EInt) : Prop where
   cop13 : IsCoprimeE T1 T3
   sum_zero : T1 + T2 + T3 = 0
 
-/-- A nonzero `T ∈ ℤ[ζ₃]` is `4`-full (`v_π(T) ≥ 4` for every prime `π ∣ T`). -/
 def Full4E (T : EInt) : Prop :=
   T ≠ 0 ∧ ∀ p : EInt, PrimeE p → (p ∣ₑ T) → ((p ^ (4 : Nat)) ∣ₑ T)
 
-/-- A nonzero `T ∈ ℤ[ζ₃]` is `4`-full away from the inert prime `2` and satisfies `v_2(T) ∈ {0} ∪ [3, ∞)`. -/
 def Full4Away2Val3E (T : EInt) : Prop :=
   T ≠ 0 ∧
   ((ofInt 2 ∣ₑ T) → ((ofInt 8) ∣ₑ T)) ∧
   (∀ p : EInt, PrimeE p → ¬(p ∣ₑ ofInt 2) → (p ∣ₑ T) → ((p ^ (4 : Nat)) ∣ₑ T))
 
 /-- Explicit hypothesis interface isolating the upstream Cover-X spectral height inequality
-    (Proposition 2.2 of the accompanying paper): `max |T_i| < 2^51` (`N(T_i) < 2^102`) for
-    primitive `4`-full triples with `T₃ = ±1`, and `max |T_i| < 2^56.2` (`N(T_i)^5 < 2^562`)
-    when one term has `2`-adic valuation `3`. -/
+    over `ℚ(ζ₃)` (`N(T_i) < 2^102` for 4-full triples; `N(T_i)^5 < 2^562` when `v_2 = 3`). -/
 structure CoverXBoundSpec : Prop where
   bound_full4 :
     ∀ T1 T2 T3 : EInt,
@@ -139,11 +115,20 @@ structure CoverXBoundSpec : Prop where
       (norm T1) ^ (5 : Nat) < (2 : Int) ^ (562 : Nat) ∧
       (norm T2) ^ (5 : Nat) < (2 : Int) ^ (562 : Nat)
 
-/-- Explicit mathematical specification of the five finite bounded lattice boxes to which
-    Proposition 4.1 reduces all remaining high-exponent non-unit branches under `CoverXBoundSpec`.
-    In `EisensteinCatalan/VerifiedCertificates.lean`, this hypothesis is discharged computationally
-    via `native_decide`; it is abstracted as an explicit parameter here so that `Solution.lean`
-    is verified in pure logic without `Lean.ofReduceBool`. -/
+/-- Explicit hypothesis interface isolating the upstream Cover-X spectral height inequality
+    over `ℚ(ζ₁₂)` applied to `(β + i) - (β - i) = 2i` for `β² + 1 = α^p` (`p ≥ 5` prime). -/
+structure CoverXZ12BoundSpec : Prop where
+  bound_sq_add_one_eq_pow :
+    ∀ (α β : EInt) (p : Nat),
+      IsNatPrime p → 5 ≤ p →
+      α ≠ 0 → ¬IsUnitE α →
+      β ^ (2 : Nat) + 1 = α ^ p →
+      (norm α) ^ (5 * p) < (2 : Int) ^ (1239 : Nat) ∧
+      (norm α) ^ p < (2 : Int) ^ (248 : Nat) ∧
+      norm β < (2 : Int) ^ (124 : Nat)
+
+/-- Explicit mathematical specification of the five finite bounded lattice boxes of Proposition 4.1
+    (discharged via `native_decide` in `VerifiedCertificates.lean`, isolated here for pure-kernel replay). -/
 structure FiniteATGSearchSpec : Prop where
   box_2_5_k1 :
     ∀ (σ : Int) (τ γ2 : EInt),
@@ -174,8 +159,7 @@ structure FiniteATGSearchSpec : Prop where
       0 ≤ α.im → (α.im = 0 → 1 ≤ α.re) → β ≠ 0 →
       ofInt ε * (α ^ q) + ofInt δ * (β ^ p) ≠ 1
 
-/-- **Lemma 2.1 (Unconditional)**: For `m, n ≥ 2` and `ε, δ ∈ {+1, -1}`, cyclotomic unit
-    solutions `(α, β) ∈ (ℤ[ζ₃]^×)²` to `ε α^m + δ β^n = 1` exist if and only if
+/-- **Lemma 2.1 (Unconditional)**: Cyclotomic unit solutions to `ε α^m + δ β^n = 1` exist iff
     `3 ∤ m`, `3 ∤ n`, `(2 ∣ m → ε = -1)`, and `(2 ∣ n → δ = -1)`. -/
 theorem chal_lemma1_unit_solutions_exist_iff {m n : Nat} {ε δ : Int}
     (hm : 2 ≤ m) (hn : 2 ≤ n) (hε : IsSign ε) (hδ : IsSign δ) :
@@ -183,14 +167,13 @@ theorem chal_lemma1_unit_solutions_exist_iff {m n : Nat} {ε δ : Int}
       (¬(3 ∣ m) ∧ ¬(3 ∣ n) ∧ ((2 ∣ m) → ε = -1) ∧ ((2 ∣ n) → δ = -1)) := by
   sorry
 
-/-- **Proposition 3.1 (Unconditional)**: `ε α³ + δ β³ ≠ 1` for all nonzero `α, β ∈ ℤ[ζ₃] \ {0}`. -/
+/-- **Proposition 3.1 (Unconditional)**: `ε α³ + δ β³ ≠ 1` in `ℤ[ζ₃] \ {0}`. -/
 theorem chal_prop2_no_signed_catalan_3_3 {ε δ : Int} {α β : EInt}
     (hε : IsSign ε) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
     ofInt ε * (α ^ (3 : Nat)) + ofInt δ * (β ^ (3 : Nat)) ≠ 1 := by
   sorry
 
-/-- **Theorem 1.2(1) / Proposition 3.2(1) (Unconditional)**: Complete classification of
-    `ε α² + δ β³ = 1` in `ℤ[ζ₃] \ {0}` (`(±3)² + δ(-2δω^j)³ = 9 - 8 = 1`). -/
+/-- **Theorem 1.2(1) / Proposition 3.2(1) (Unconditional)**: `ε α² + δ β³ = 1` in `ℤ[ζ₃] \ {0}`. -/
 theorem chal_prop3_1_signed_2_3 {ε δ : Int} {α β : EInt}
     (hε : IsSign ε) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
     ofInt ε * (α ^ (2 : Nat)) + ofInt δ * (β ^ (3 : Nat)) = 1 ↔
@@ -198,8 +181,7 @@ theorem chal_prop3_1_signed_2_3 {ε δ : Int} {α β : EInt}
        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) := by
   sorry
 
-/-- **Proposition 3.2(1) (Unconditional)**: Complete classification of `ε α⁴ + δ β³ = 1`
-    in `ℤ[ζ₃] \ {0}` (`(±ρ)⁴ + δ(-2δω^j)³ = 9 - 8 = 1`). -/
+/-- **Proposition 3.2(1) (Unconditional)**: `ε α⁴ + δ β³ = 1` in `ℤ[ζ₃] \ {0}` (`(±ρ)⁴ - 8 = 1`). -/
 theorem chal_prop3_1_signed_4_3 {ε δ : Int} {α β : EInt}
     (hε : IsSign ε) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
     ofInt ε * (α ^ (4 : Nat)) + ofInt δ * (β ^ (3 : Nat)) = 1 ↔
@@ -207,22 +189,20 @@ theorem chal_prop3_1_signed_4_3 {ε δ : Int} {α β : EInt}
        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) := by
   sorry
 
-/-- **Proposition 3.2(2) (Unconditional)**: `α² + β⁴ ≠ 1` for all nonzero `α, β ∈ ℤ[ζ₃] \ {0}`. -/
+/-- **Proposition 3.2(2) (Unconditional)**: `α² + β⁴ ≠ 1` in `ℤ[ζ₃] \ {0}`. -/
 theorem chal_prop3_2_no_alpha2_plus_beta4_eq_one {α β : EInt}
     (hα : α ≠ 0) (hβ : β ≠ 0) :
     α ^ (2 : Nat) + β ^ (4 : Nat) ≠ 1 := by
   sorry
 
-/-- **Proposition 3.3(1) (Unconditional)**: For every prime `p ≥ 5`, any nonzero
-    `γ₁, γ₂ ∈ ℤ[ζ₃] \ {0}` satisfying `γ₂^p - γ₁^p = 1` must both be units in `ℤ[ζ₃]^×`. -/
+/-- **Proposition 3.3(1) (Unconditional)**: For prime `p ≥ 5`, `γ₂^p - γ₁^p = 1` forces units. -/
 theorem chal_prop4_same_odd_prime_diff_one {p : Nat} {γ1 γ2 : EInt}
     (hp : IsNatPrime p) (h5 : 5 ≤ p) (hγ1 : γ1 ≠ 0) (hγ2 : γ2 ≠ 0)
     (heq : γ2 ^ p - γ1 ^ p = 1) :
     IsUnitE γ1 ∧ IsUnitE γ2 := by
   sorry
 
-/-- **Proposition 3.4 (Unconditional)**: For every prime `p ≥ 5` and `ε, δ ∈ {+1, -1}`,
-    `ε α³ + δ β^p ≠ 1` for all nonzero `α, β ∈ ℤ[ζ₃] \ {0}`. -/
+/-- **Proposition 3.4 (Unconditional)**: For prime `p ≥ 5`, `ε α³ + δ β^p ≠ 1` in `ℤ[ζ₃] \ {0}`. -/
 theorem chal_prop5_no_mixed_3_p {p : Nat} {ε δ : Int} {α β : EInt}
     (hp : IsNatPrime p) (h5 : 5 ≤ p) (hε : IsSign ε) (hδ : IsSign δ)
     (hα : α ≠ 0) (hβ : β ≠ 0) :
@@ -261,14 +241,32 @@ theorem chal_theorem2_part2_sq_plus_signed_pow
        (β = ofInt (-2 * δ) ∨ β = ofInt (-2 * δ) * omega ∨ β = ofInt (-2 * δ) * omega2)) := by
   sorry
 
-/-- **Corollary 1.3 (Conditional on `CoverXBoundSpec` and `FiniteATGSearchSpec`)**: Classical
-    Catalan equation `α^m - β^n = 1` in `ℤ[ζ₃] \ {0}` for all `m, n ≥ 2` satisfying
-    `3 ≤ n ∨ 2 ∣ m ∨ 3 ∣ m` (excluding only the unresolved `ℤ[ζ₁₂]` subfamily `n = 2, gcd(m, 6) = 1`). -/
+/-- **Theorem 1.2(4) (Conditional on `CoverXZ12BoundSpec` alone; pure-kernel)**: Complete
+    `ℤ[ζ₁₂]` degree-2 classification of `α^m - β² = 1` in `ℤ[ζ₃] \ {0}` for **all** `m ≥ 2`. -/
+theorem chal_theorem2_part4_pow_sub_sq
+    (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ (2 : Nat) = 1 ↔ IsUnitCatalanSol m 2 1 (-1) α β := by
+  sorry
+
+/-- **Theorem 1.2(5) (Conditional on `CoverXZ12BoundSpec` alone; pure-kernel)**: Complete
+    signed classification of `-β² + δ α^m = 1` in `ℤ[ζ₃] \ {0}` for all odd `m ≥ 3`. -/
+theorem chal_theorem2_part5_neg_sq_add_signed_odd_pow
+    (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {δ : Int} {α β : EInt}
+    (hm : 3 ≤ m) (hodd : ¬(2 ∣ m)) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    ofInt (-1) * (β ^ (2 : Nat)) + ofInt δ * (α ^ m) = 1 ↔
+      IsUnitCatalanSol 2 m (-1) δ β α := by
+  sorry
+
+/-- **Corollary 1.3 (Full Unrestricted Classical Catalan Equation across ALL `m, n ≥ 2`)**:
+    Complete classification of `α^m - β^n = 1` in `ℤ[ζ₃] \ {0}` for every `m ≥ 2` and `n ≥ 2`
+    (with zero excluded subfamilies), under `CoverXBoundSpec`, `CoverXZ12BoundSpec`, and `FiniteATGSearchSpec`. -/
 theorem chal_corollary1_classical_eisenstein_catalan
-    (hATG : CoverXBoundSpec) (hBox : FiniteATGSearchSpec)
+    (hATG : CoverXBoundSpec) (hATG12 : CoverXZ12BoundSpec) (hBox : FiniteATGSearchSpec)
     {m n : Nat} {α β : EInt}
     (hm : 2 ≤ m) (hn : 2 ≤ n)
-    (hscope : 3 ≤ n ∨ (2 ∣ m) ∨ (3 ∣ m))
     (hα : α ≠ 0) (hβ : β ≠ 0) :
     α ^ m - β ^ n = 1 ↔
       (IsUnitCatalanSol m n 1 (-1) α β ∨

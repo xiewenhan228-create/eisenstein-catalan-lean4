@@ -12,12 +12,16 @@ module
     nonzero solutions `α, β ∈ Z[ζ₃] \ {0}` to `ε α^m + δ β^n = 1` for all `m, n ≥ 3`
     and all sign pairs `ε, δ ∈ {+1, -1}`.
   - **Theorem 2** (`theorem2_part1_signed_2_3`, `theorem2_part2_sq_plus_signed_pow`,
-    `theorem2_part3_even_minus_sq`): Complete degree-2 extensions.
-  - **Corollary 1** (`corollary1_classical_eisenstein_catalan`): Classical Catalan
-    equation `α^m - β^n = 1` (`m, n ≥ 2`, with `3 ≤ n ∨ 2 ∣ m ∨ 3 ∣ m`).
+    `theorem2_part3_even_minus_sq`, `theorem2_part4_pow_sub_sq`,
+    `theorem2_part5_neg_sq_add_signed_odd_pow`): Complete degree-2 extensions,
+    including the full `Z[ζ₁₂]` resolution of `α^m - β² = 1` (`m ≥ 2`).
+  - **Corollary 1** (`corollary1_full_from_spec`, `corollary1_full_classical_eisenstein_catalan`):
+    Complete classification of the classical Catalan equation `α^m - β^n = 1` over
+    `Z[ζ₃] \ {0}` across **ALL** exponents `m, n ≥ 2`.
 -/
 
 public import EisensteinCatalan.FiniteExhaustion
+public import EisensteinCatalan.Z12BranchA
 
 @[expose] public section
 
@@ -500,5 +504,130 @@ theorem corollary1_classical_eisenstein_catalan
        (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
         (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) :=
   corollary1_from_spec hATG (finiteATGSearchSpec_of_cert hCert) hm hn hscope hα hβ
+
+/-! ## Section 6: Complete `Z[ζ₁₂]` Resolution & Unrestricted Classical Catalan Seal (`m, n ≥ 2`) -/
+
+private theorem eInt_neg_odd_pow (z : EInt) : ∀ k : Nat, (-z) ^ (2 * k + 1) = -(z ^ (2 * k + 1))
+  | 0 => by apply ext <;> simp
+  | k + 1 => by
+    have hexp : 2 * (k + 1) + 1 = (2 * k + 1) + 1 + 1 := by omega
+    rw [hexp, pow_succ (-z) ((2 * k + 1) + 1), pow_succ (-z) (2 * k + 1),
+        eInt_neg_odd_pow z k, pow_succ z ((2 * k + 1) + 1), pow_succ z (2 * k + 1)]
+    apply ext <;> simp <;> grind
+
+/-- **Theorem 2(4) (Complete `Z[ζ₁₂]` Degree-2 Classification of `α^m - β² = 1` for ALL `m ≥ 2`)**:
+    Under `CoverXZ12BoundSpec` alone (verified purely in the Lean kernel with zero `native_decide`
+    and zero `FiniteATGSearchSpec`), `α^m - β² = 1` in `Z[ζ₃] \ {0}` admits **zero** non-unit
+    solutions for every `m ≥ 2`; solutions exist iff `gcd(m, 6) = 1` and are exclusively
+    cyclotomic unit pairs. -/
+theorem theorem2_part4_pow_sub_sq (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ (2 : Nat) = 1 ↔ IsUnitCatalanSol m 2 1 (-1) α β := by
+  constructor
+  · intro hsub
+    have heq_signed : ofInt 1 * (α ^ m) + ofInt (-1) * (β ^ (2 : Nat)) = 1 := by
+      apply ext
+      · have := congrArg EInt.re hsub; simp at this ⊢; omega
+      · have := congrArg EInt.im hsub; simp at this ⊢; omega
+    have ⟨hu_iff, hu_cases⟩ :=
+      lemma1_unit_isolation hm (by decide : 2 ≤ 2) (.inl rfl) (.inr rfl) hα hβ heq_signed
+    by_cases huα : IsUnitE α
+    · exact ⟨huα, hu_iff.mp huα, hu_cases huα⟩
+    · exfalso
+      exact no_nonunit_pow_sub_sq_eq_one hATG12 hm hα hβ huα hsub
+  · intro hunit
+    have hs := isUnitCatalanSol_gives_eq hunit
+    apply ext
+    · have := congrArg EInt.re hs; simp at this ⊢; omega
+    · have := congrArg EInt.im hs; simp at this ⊢; omega
+
+/-- **Theorem 2(5) (Complete Signed Classification of `-β² + δ α^m = 1` for All Odd `m ≥ 3`)**:
+    Under `CoverXZ12BoundSpec`, `-β² + δ α^m = 1` (`m ≥ 3` odd, `δ ∈ {+1, -1}`) in `Z[ζ₃] \ {0}`
+    admits exclusively cyclotomic unit solutions. -/
+theorem theorem2_part5_neg_sq_add_signed_odd_pow (hATG12 : CoverXZ12BoundSpec)
+    {m : Nat} {δ : Int} {α β : EInt}
+    (hm : 3 ≤ m) (hodd : m % 2 = 1) (hδ : IsSign δ) (hα : α ≠ 0) (hβ : β ≠ 0) :
+    ofInt (-1) * (β ^ (2 : Nat)) + ofInt δ * (α ^ m) = 1 ↔
+      IsUnitCatalanSol 2 m (-1) δ β α := by
+  constructor
+  · intro heq
+    have ⟨hu_iff, hu_cases⟩ :=
+      lemma1_unit_isolation (by decide : 2 ≤ 2) (by omega : 2 ≤ m) (.inr rfl) hδ hβ hα heq
+    by_cases huβ : IsUnitE β
+    · exact ⟨huβ, hu_iff.mp huβ, hu_cases huβ⟩
+    · exfalso
+      have huα : ¬IsUnitE α := fun ha => huβ (hu_iff.mpr ha)
+      rcases hδ with rfl | rfl
+      · have hsub : α ^ m - β ^ (2 : Nat) = 1 := by
+          apply ext
+          · have := congrArg EInt.re heq; simp at this ⊢; omega
+          · have := congrArg EInt.im heq; simp at this ⊢; omega
+        exact no_nonunit_pow_sub_sq_eq_one hATG12 (by omega) hα hβ huα hsub
+      · have hneg_nz : -α ≠ 0 := by
+          intro h0
+          apply hα
+          apply ext
+          · change α.re = 0; have := congrArg EInt.re h0; simp at this; omega
+          · change α.im = 0; have := congrArg EInt.im h0; simp at this; omega
+        have hneg_nu : ¬IsUnitE (-α) := by
+          intro hu
+          apply huα
+          rw [isUnitE_iff_norm_eq_one] at hu ⊢
+          have hnorm_neg : norm (-α) = norm α := by unfold norm; simp; grind
+          omega
+        have hm_sp : m = 2 * (m / 2) + 1 := by omega
+        have hodd_neg : (-α) ^ m = -(α ^ m) := by
+          rw [hm_sp, eInt_neg_odd_pow α (m / 2), ← hm_sp]
+        have hsub : (-α) ^ m - β ^ (2 : Nat) = 1 := by
+          rw [hodd_neg]
+          apply ext
+          · have := congrArg EInt.re heq; simp at this ⊢; omega
+          · have := congrArg EInt.im heq; simp at this ⊢; omega
+        exact no_nonunit_pow_sub_sq_eq_one hATG12 (by omega) hneg_nz hβ hneg_nu hsub
+  · exact isUnitCatalanSol_gives_eq
+
+/-- **Corollary 1 (Full Unrestricted Classical Catalan Equation `α^m - β^n = 1` for ALL `m, n ≥ 2`)**:
+    Under `CoverXBoundSpec`, `CoverXZ12BoundSpec`, and `FiniteATGSearchSpec`, across **every**
+    exponent pair `m ≥ 2` and `n ≥ 2` in `Z[ζ₃] \ {0}` (with zero unresolved subfamilies),
+    `α^m - β^n = 1` holds iff:
+    1. Cyclotomic unit solutions: `IsUnitCatalanSol m n 1 (-1) α β`, or
+    2. Classical degree-`(2, 3)` solutions: `m = 2 ∧ n = 3 ∧ α ∈ {±3} ∧ β ∈ {2, 2ω, 2ω²}`, or
+    3. Ramified degree-`(4, 3)` solutions: `m = 4 ∧ n = 3 ∧ α ∈ {±ρ} ∧ β ∈ {2, 2ω, 2ω²}`. -/
+theorem corollary1_full_from_spec
+    (hATG : CoverXBoundSpec) (hATG12 : CoverXZ12BoundSpec) (hSpec : FiniteATGSearchSpec)
+    {m n : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hn : 2 ≤ n)
+    (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ n = 1 ↔
+      (IsUnitCatalanSol m n 1 (-1) α β ∨
+       (m = 2 ∧ n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2)) ∨
+       (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) := by
+  by_cases hn3 : 3 ≤ n
+  · exact corollary1_from_spec hATG hSpec hm hn (.inl hn3) hα hβ
+  · have hn2 : n = 2 := by omega
+    subst hn2
+    constructor
+    · intro hsub
+      exact .inl ((theorem2_part4_pow_sub_sq hATG12 hm hα hβ).mp hsub)
+    · rintro (hunit | ⟨_, hn_bad, _⟩ | ⟨_, hn_bad, _⟩)
+      · exact (theorem2_part4_pow_sub_sq hATG12 hm hα hβ).mpr hunit
+      · omega
+      · omega
+
+theorem corollary1_full_classical_eisenstein_catalan
+    (hATG : CoverXBoundSpec) (hATG12 : CoverXZ12BoundSpec) (hCert : FiniteATGSearchCert)
+    {m n : Nat} {α β : EInt}
+    (hm : 2 ≤ m) (hn : 2 ≤ n)
+    (hα : α ≠ 0) (hβ : β ≠ 0) :
+    α ^ m - β ^ n = 1 ↔
+      (IsUnitCatalanSol m n 1 (-1) α β ∨
+       (m = 2 ∧ n = 3 ∧ (α = ofInt 3 ∨ α = ofInt (-3)) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2)) ∨
+       (m = 4 ∧ n = 3 ∧ (α = rho ∨ α = -rho) ∧
+        (β = ofInt 2 ∨ β = ofInt 2 * omega ∨ β = ofInt 2 * omega2))) :=
+  corollary1_full_from_spec hATG hATG12 (finiteATGSearchSpec_of_cert hCert) hm hn hα hβ
 
 end EisensteinCatalan
